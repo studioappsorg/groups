@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "parts.html" import icon, access_tag %}
+{% block title %}{{ group.name }} · {{ business }}{% endblock %}
+{% block main %}
+<article class="gcard" style="margin-top:1rem">
+  <div class="gcard__cover">{% if card.cover_large %}<img src="{{ card.cover_large }}" alt="">{% endif %}</div>
+  <div class="gcard__body">
+    <h1>{{ group.name }}</h1>
+    <p>{{ access_tag(group.access, group.visibility) }} · {{ card.people }} member{{ 's' if card.people != 1 }}</p>
+    {% if group.description %}<p style="color:inherit">{{ group.description }}</p>{% endif %}
+    <p class="quiet">{{ card.in_words }}</p>
+    {% if join.state == 'guest' %}
+      <p>{% if group.access == 'paid' %}This group comes with a course or membership. Sign in to open it.{% else %}Sign in to ask to join.{% endif %}</p>
+      <a class="button" href="{{ ctx.sign_in_url() }}">Sign in</a>{% if not ctx.settings.hub and group.access != 'paid' %} <a class="button button--plain" href="{{ ctx.sign_up_url() }}">Sign up</a>{% endif %}
+    {% elif join.state == 'request' %}
+      <form method="post" action="{{ base }}/{{ group.slug }}/request"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">Request to join</button></form>
+    {% elif join.state == 'pending' %}<p class="notice">Your request is waiting for a host.</p>
+    {% elif join.state == 'paid' %}<p>This group comes with a course or membership.</p>{% if join.url %}<a class="button" href="{{ join.url }}">Get access</a>{% endif %}
+    {% elif join.state == 'banned' %}<p class="problem">You can't join this group.</p>
+    {% endif %}
+    {% if rules %}<h2>Rules</h2><ol class="rules">{% for r in rules %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+  </div>
+</article>
+{% endblock %}

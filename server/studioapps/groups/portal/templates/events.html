@@ -1,0 +1,42 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import icon %}
+{% block page_title %}Events · {{ group.name }}{% endblock %}
+{% block center %}
+<div class="card">
+  <p class="small"><a href="{{ base }}/{{ group.slug }}/events"{% if not past %} aria-current="true"{% endif %}>Upcoming</a> · <a href="{{ base }}/{{ group.slug }}/events?past=1"{% if past %} aria-current="true"{% endif %}>Past</a></p>
+  {% if events %}
+  <ul class="events">
+  {% for e in events %}
+    <li class="event" id="{{ e.id }}">
+      <div class="event__day"><b>{{ e.when.split(' ')[2].rstrip(',') }}</b><span>{{ e.when.split(' ')[1] }}</span></div>
+      <div style="flex:1">
+        <h3>{{ e.title }}{% if e.cancelled %} <span class="tag">Cancelled</span>{% endif %}</h3>
+        <div class="quiet small">{{ e.when }}{% if e.location %} · {{ e.location }}{% endif %}{% if e.online %} · Online{% endif %}</div>
+        {% if e.description %}<div class="small">{{ markdown(e.description) }}</div>{% endif %}
+        {% if e.online_url %}<p class="small"><a href="{{ e.online_url }}" rel="noopener" target="_blank">Join online</a></p>{% elif e.online %}<p class="quiet small">The online link shows to members.</p>{% endif %}
+        <div class="buttons">
+          {% if e.can_rsvp and not past %}<form method="post" action="{{ base }}/{{ group.slug }}/events/{{ e.id }}/going"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--small{{ ' button--plain' if e.mine }}" aria-pressed="{{ 'true' if e.mine else 'false' }}">{{ "✓ I'm going" if e.mine else "I'm going" }}</button></form>{% endif %}
+          {% if e.going %}<span class="quiet small">{{ e.going }} going</span>{% endif %}
+          {% if host and e.source == 'manual' and not e.cancelled and not past %}<form method="post" action="{{ base }}/{{ group.slug }}/events/{{ e.id }}/cancel" data-confirm="Cancel this event?"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--small button--plain">Cancel</button></form>{% endif %}
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}<p class="quiet">{{ 'No past events.' if past else 'No events coming up.' }}</p>{% endif %}
+</div>
+{% if host and not past %}
+<details class="card"><summary><b>Add an event</b></summary>
+<form method="post" action="{{ base }}/{{ group.slug }}/events" style="margin-top:.8rem">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>What<input name="title" required maxlength="120"></label>
+  <label>Day<input type="date" name="day" required></label>
+  <label>Starts (your time)<input type="time" name="start" required></label>
+  <label>How long (minutes)<input type="number" name="minutes" value="60" min="5" max="1440"></label>
+  <label>Where <span class="quiet">(optional)</span><input name="location" maxlength="200"></label>
+  <label>Online link <span class="quiet">(optional; only members see it)</span><input type="url" name="online_url" placeholder="https://"></label>
+  <label>Details <span class="quiet">(optional)</span><textarea name="description" maxlength="4000"></textarea></label>
+  <button class="button">Add the event</button>
+</form></details>
+{% endif %}
+{% endblock %}

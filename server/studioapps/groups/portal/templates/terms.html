@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Terms and rules · {{ business }}{% endblock %}
+{% block robots %}index{% endblock %}
+{% block main %}
+<div class="card">
+<h1>Terms and rules</h1>
+<p>{{ business }} runs these groups. By joining you agree to these terms.</p>
+<h2>Who can join</h2><p>You must be 16 or older to have an account. Some groups are for people 18 and over.</p>
+<h2>What you post</h2>
+<ul><li>Be kind and respectful. No harassment, hate, threats or bullying.</li><li>Don't post anything illegal, dangerous, sexual, or that you don't have the right to share.</li><li>No spam or advertising unless a group's rules allow it.</li><li>Don't share other people's private information.</li><li>Follow each group's own rules.</li></ul>
+<p>You keep the rights to what you post. You let {{ business }} show it in the group you posted it in.</p>
+<h2>Moderation</h2>
+<p>Anyone can report a post or comment. Hosts may remove content, mute people, or remove or ban them from a group. Removed content is kept for 30 days and then deleted.</p>
+<h2>Your data</h2>
+<p>You can download everything kept about you, or delete your account, from your account page. When you delete it you choose whether your posts are removed or kept as “Deleted account”.</p>
+{% if look.support_email %}<h2>Contact</h2><p><a href="mailto:{{ look.support_email }}">{{ look.support_email }}</a></p>{% endif %}
+</div>
+{% endblock %}

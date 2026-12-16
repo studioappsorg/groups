@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Search · {{ business }}{% endblock %}
+{% block main %}
+<h1>Search</h1>
+<form action="{{ base }}/search" role="search"><label class="sr" for="sq">Search posts and comments</label><input id="sq" name="q" value="{{ q }}" placeholder="Search posts and comments" autofocus></form>
+{% if q %}
+  {% if found %}<ul class="notes" style="margin-top:1rem">{% for f in found %}<li><a href="{{ base }}{{ f.path }}"><span><b>{{ f.group }}</b> <span class="quiet small">{{ f.kind }}</span><br>{{ f.snippet }}</span></a></li>{% endfor %}</ul>
+  {% else %}<p class="quiet">Nothing found for “{{ q }}”.</p>{% endif %}
+{% endif %}
+{% endblock %}

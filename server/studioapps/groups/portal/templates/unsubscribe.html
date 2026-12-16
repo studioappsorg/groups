@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Unsubscribe · {{ business }}{% endblock %}
+{% block main %}<div class="narrow card"><h1>Stop these emails?</h1><p>You won't get {{ {'replies': 'emails about replies', 'mentions': 'emails when someone mentions you', 'announcements': "hosts' announcements by email", 'events': 'event reminders', 'digest': 'the digest'}[kind] }} any more.</p>
+<form method="post" action="{{ base }}/unsubscribe/{{ token }}"><button class="button button--wide">Unsubscribe</button></form></div>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "parts.html" import access_tag, gthumb %}
+{% block title %}Groups · {{ business }}{% endblock %}
+{% block robots %}index, follow{% endblock %}
+{% block body %}
+<main id="main" class="frame frame--wide" style="display:block;max-width:1000px">
+  {% if mine %}
+  <h1>Your groups</h1>
+  <div class="cards">{% for g in mine %}<a class="gcard" href="{{ base }}/{{ g.slug }}"><div class="gcard__cover">{% if g.cover %}<img src="{{ g.cover }}" alt="">{% endif %}</div><div class="gcard__body"><b>{{ g.name }}</b><br>{{ access_tag(g.access, g.visibility) }}</div></a>{% endfor %}</div>
+  {% endif %}
+  <h1 style="margin-top:{{ '2rem' if mine else '0' }}">{{ 'Discover groups' if mine else business ~ "'s groups" }}</h1>
+  <form action="{{ base }}/" role="search" style="max-width:420px;margin-bottom:1rem"><label class="sr" for="dq">Find a group</label><input id="dq" name="q" value="{{ q }}" placeholder="Find a group"></form>
+  {% if cards %}
+  <div class="cards">{% for g in cards %}
+    <a class="gcard" href="{{ base }}/{{ g.slug }}"><div class="gcard__cover">{% if g.cover %}<img src="{{ g.cover }}" alt="">{% endif %}</div>
+      <div class="gcard__body"><b>{{ g.name }}</b><br>{{ access_tag(g.access, g.visibility) }} <span class="tag">· {{ g.people }} member{{ 's' if g.people != 1 }}</span>{% if g.description %}<p>{{ g.description }}</p>{% endif %}
+      {% if g.member %}<p><b>You're in this group</b></p>{% elif g.status == 'pending' %}<p>Request sent</p>{% endif %}</div></a>
+  {% endfor %}</div>
+  {% else %}<div class="empty"><h2>{{ 'No groups match' if q else 'No groups yet' }}</h2></div>{% endif %}
+</main>
+{% endblock %}

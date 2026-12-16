@@ -1,0 +1,32 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import avatar %}
+{% block page_title %}About · {{ group.name }}{% endblock %}
+{% block center %}
+<div class="card">
+  <h2 style="margin-top:0">About this group</h2>
+  {% if group.description %}<p><b>{{ group.description }}</b></p>{% endif %}
+  {% if group.about %}{{ markdown(group.about) }}{% endif %}
+  <p class="quiet">{{ card.in_words }}{% if group.adult_only %} · 18+ only{% endif %}</p>
+  <h3>How to join</h3>
+  <p>{% if group.access == 'public' %}{{ 'Anyone with an account can join, or just post: posting joins you.' if group.join_mode == 'open' else 'Ask to join, and a host approves you.' }}{% elif group.access == 'private' %}Ask to join, and a host approves you, or a host invites you.{% else %}It comes with {% if group.course_url %}<a href="{{ group.course_url }}">a course or membership</a>{% else %}a course or membership{% endif %}: sign in with the same account.{% endif %}</p>
+  {% if hosts %}<h3>Hosts</h3><ul class="people">{% for h in hosts %}<li>{{ avatar(h, True) }}<span class="people__who">{{ h.name }}</span></li>{% endfor %}</ul>{% endif %}
+</div>
+{% if rules %}<div class="card"><h2 style="margin-top:0">Rules</h2><ol class="rules">{% for r in rules %}<li>{{ r }}</li>{% endfor %}</ol></div>{% endif %}
+{% if join.state == 'member' and person %}
+{% set level = ctx.viewer.membership(group.id)['notify_level'] if ctx.viewer.membership(group.id) else 'highlights' %}
+<div class="card" id="notifications">
+  <h2 style="margin-top:0">Your notifications from this group</h2>
+  <form method="post" action="{{ base }}/{{ group.slug }}/notify">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="check"><input type="radio" name="level" value="all"{% if level == 'all' %} checked{% endif %}> <span><b>All posts</b><br><span class="quiet">Every new post, plus everything in Highlights</span></span></label>
+    <label class="check"><input type="radio" name="level" value="highlights"{% if level == 'highlights' %} checked{% endif %}> <span><b>Highlights</b><br><span class="quiet">Hosts' posts and replies to you</span></span></label>
+    <label class="check"><input type="radio" name="level" value="off"{% if level == 'off' %} checked{% endif %}> <span><b>Off</b></span></label>
+    <button class="button button--small">Save</button>
+  </form>
+  {% if not host or not ctx.viewer.staff %}
+  <form method="post" action="{{ base }}/{{ group.slug }}/leave" data-confirm="Leave {{ group.name }}? Your posts stay." style="margin-top:1rem"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--plain button--small">Leave group</button></form>
+  {% endif %}
+</div>
+{% endif %}
+{% if files %}<div class="card about-files"><h2 style="margin-top:0">Files</h2><ul class="people">{% for f in files[:20] %}<li><span class="filetype">{{ f.filename.rsplit('.', 1)[-1][:4] }}</span><span class="people__who"><a href="{{ f.url }}">{{ f.filename }}</a><br><span class="quiet small">{{ f.day }} · <a href="{{ base }}{{ f.post }}">See the post</a></span></span></li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}

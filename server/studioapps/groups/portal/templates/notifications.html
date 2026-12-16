@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Notifications · {{ business }}{% endblock %}
+{% block main %}
+<h1>Notifications</h1>
+<div class="card">
+{% if items %}<ul class="notes">{% for n in items %}<li class="{{ '' if n.read else 'unread' }}"><a href="{{ base }}/{{ n.slug }}{% if n.ref.post_id %}/posts/{{ n.ref.post_id }}{% if n.ref.comment_id %}#{{ n.ref.comment_id }}{% endif %}{% elif n.kind in ('request', 'report') %}/queue{% elif n.kind == 'event' %}/events{% endif %}"><span>{{ n.text }}{% if n.ref.text %}<br><span class="quiet small">“{{ n.ref.text }}”</span>{% endif %}<br><span class="quiet small">{{ ctx.ago(n.at) }}</span></span></a></li>{% endfor %}</ul>
+{% else %}<p class="quiet">Replies, mentions and hosts' posts show here.</p>{% endif %}
+</div>
+<p class="small"><a href="{{ base }}/account#emails">Choose which emails you get</a></p>
+{% endblock %}

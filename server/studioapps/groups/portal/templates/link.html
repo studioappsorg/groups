@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Sign in · {{ business }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>Welcome</h1><p>Press Continue to sign in.</p>
+<form method="post" action="{{ base }}/link/{{ token }}"><input type="hidden" name="tz" value=""><button class="button button--wide">Continue</button></form></div>
+{% endblock %}

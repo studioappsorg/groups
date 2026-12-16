@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Invite · {{ group.name }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>Invite people to {{ group.name }}</h1>
+{% if sent %}<p class="good">Sent {{ sent }} invitation{{ 's' if sent != '1' }}.</p>{% endif %}
+{% if group.access == 'public' %}<p>Share the group's address: <a href="{{ link }}">{{ link }}</a></p>{% endif %}
+{% if ctx.viewer.is_host(group.id) %}
+<form method="post" action="{{ base }}/{{ group.slug }}/invite"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Email addresses <span class="quiet">(one per line, up to 50)</span><textarea name="emails" required></textarea></label>
+  <button class="button button--wide">Send invitations</button></form>
+{% endif %}
+<p class="small"><a href="{{ base }}/{{ group.slug }}">Back to the group</a></p></div>
+{% endblock %}
