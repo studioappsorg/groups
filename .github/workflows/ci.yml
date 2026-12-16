@@ -107,7 +107,9 @@ jobs:
     # The real installer on a throwaway machine (this runner): Docker, the shared Caddy on
     # ports 80 and 443, a fresh install, backup and restore, a second run, another app beside
     # it, uninstalling, and something else holding port 443.
-    runs-on: ubuntu-latest
+    # 24.04: ubuntu-latest (26.04) runs an outbound proxy on 127.0.0.2:443, which the shared
+    # Caddy's port check rightly refuses to share.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - run: docker build -q -f server/Dockerfile -t groups-test .
