@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- **First full release.** Everything in the plan (0.1 to 1.0) is in. Groups is in StudioHub's
+  catalog (needs StudioHub 0.18.0), and the Demo module (0.2.8) fills it with Swan River Yoga's
+  Studio News and Members' Circle. No changes to Groups itself since 0.5.0.
+
 ## 0.5.0
 
 - **The demo:** Groups loads the Demo module's sample yoga studio (StudioHub's demo accounts): a public
