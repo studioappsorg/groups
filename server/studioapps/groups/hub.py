@@ -88,6 +88,8 @@ MANIFEST: dict[str, Any] = {
     "actions": MANIFEST_ACTIONS,
     # What other apps may ask it straight away, through the hub (hubanswers.py).
     "answers": ANSWERS,
+    # It loads the Demo module's sample business (demo.py).
+    "demo": {"format": 1},
     # Figures for StudioHub's Home (design §7).
     "stats": [
         {"id": "groups", "label": "Groups", "format": "number", "link": f"/{SLUG}/"},
@@ -651,6 +653,37 @@ def studio_router(settings: Settings, keys: HubKeys) -> APIRouter:
         finally:
             main.close()
         return {"users": len(keep)}
+
+    # The Demo module's sample business (demo.py; StudioHub README "Demo accounts").
+
+    @router.get("/accounts/{name}/demo", dependencies=signed)
+    def demo_status(name: str) -> dict[str, Any]:
+        from . import demo
+
+        conn = connect(tenancy.place(settings, _known_account(settings, name)).database_path)
+        try:
+            return {"empty": demo.is_empty(conn), "format": demo.FORMAT}
+        finally:
+            conn.close()
+
+    @router.post("/accounts/{name}/demo/load", dependencies=signed)
+    def demo_load(name: str, body: dict[str, Any]) -> dict[str, Any]:
+        """Writes the account's sample community in one go. Without `replace` it must be empty."""
+        from . import demo
+
+        conn = connect(tenancy.place(settings, _known_account(settings, name)).database_path)
+        try:
+            with transaction(conn):
+                if body.get("replace"):
+                    demo.clear(conn)
+                elif not demo.is_empty(conn):
+                    raise ProblemError(409, "not-empty", "This account already has groups")
+                try:
+                    return demo.load(conn, body)
+                except (demo.DemoError, KeyError, TypeError, ValueError) as exc:
+                    raise ProblemError(422, "bad-demo", "The sample data isn't valid", str(exc)) from exc
+        finally:
+            conn.close()
 
     @router.get("/accounts/{name}/stats", dependencies=signed)
     def account_stats(name: str) -> dict[str, Any]:

@@ -42,4 +42,5 @@ Groups asks Members' API with a read-only Members key (**Settings > Members**): 
 |---|---|
 | `GROUPS_S3_ENDPOINT`, `_BUCKET`, `_REGION`, `_ACCESS_KEY`, `_SECRET_KEY` | Picture and file storage for accounts without their own, each under its account id |
 | `GROUPS_SUPPORT_EMAIL` | Studio Apps support's address, on the hosted service (the hub's `STUDIOHUB_SUPPORT_EMAIL`). Escalated reports are emailed there, the report form offers *Tell Studio Apps too*, and when support is let into an account its removals and suspensions are logged as Studio Apps. Leave it empty on your own install |
+| `GROUPS_MAX_GROUPS` | How many groups an account may have (100) |
 | `GROUPS_ALLOW_PRIVATE_LINKS=1` | Let link previews read private addresses (only for trying things out on your own machine) |

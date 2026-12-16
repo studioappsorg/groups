@@ -31,6 +31,11 @@ def list_groups(request: Request, conn: Db, _: ReadKey) -> dict[str, Any]:
 @router.post("", status_code=201, summary="Make a group")
 def create_group(body: community.GroupIn, request: Request, conn: Db, who: WriteKey) -> dict[str, Any]:
     with transaction(conn):
+        limit = community.max_groups()
+        if conn.execute("SELECT COUNT(*) FROM groups WHERE deleted_at IS NULL").fetchone()[0] >= limit:
+            raise ProblemError(
+                409, "too-many-groups", f"Up to {limit} groups", "Delete a group you no longer use to make another."
+            )
         row = community.create(conn, body)
         audit.record(conn, who, "group", row["id"], "created", {"name": [None, row["name"]]})
     return community.view(conn, row, base_of(request))
