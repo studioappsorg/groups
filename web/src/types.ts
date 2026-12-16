@@ -106,7 +106,7 @@ export interface Group {
   access: Access; visibility: Visibility;
   who_can_post: 'members' | 'hosts'; who_can_comment: 'members' | 'nobody'; join_mode: 'open' | 'approval';
   hold_new_posts: boolean; hold_count: number; adult_only: boolean; default_notify: NotifyLevel; course_url: string;
-  rules: string[]; products: Array<{ id: string; name: string }>;
+  rules: string[]; products: Array<{ id: string; name: string }>; bookings_types: string[];
   cover: string; in_words: string; url: string; people: number; waiting: number;
   created_at: string; updated_at: string;
 }

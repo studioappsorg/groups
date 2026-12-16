@@ -36,6 +36,13 @@ def create_group(body: community.GroupIn, request: Request, conn: Db, who: Write
     return community.view(conn, row, base_of(request))
 
 
+@router.get("/bookings-types", summary="Bookings' class types, for a group's Events (behind StudioHub)")
+def bookings_types(request: Request, _: ReadKey, conn: Db) -> dict[str, Any]:
+    from .. import bookings_link
+
+    return {"data": bookings_link.class_types(request.app.state.settings, place_of(request))}
+
+
 @router.get("/{group_id}", summary="One group")
 def read_group(group_id: str, request: Request, conn: Db, _: ReadKey) -> dict[str, Any]:
     return community.view(conn, community.get(conn, group_id), base_of(request))

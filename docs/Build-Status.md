@@ -2,11 +2,11 @@
 
 What's built and checked, step by step through [Groups-iterations.md](Groups-iterations.md), and where it differs from the plan. 0.1.0 was released for testing on 16 Dec 2026, with steps 0.1 to 0.11; the rest follow in later releases.
 
-*Last updated 16 Dec 2026.*
+*Last updated 16 Dec 2026 (0.2.0).*
 
 ## How it's checked
 
-- **Server tests** (`server/tests`, 78): every "done when" below that can be checked without another app, end to end through the pages, plus the staff API, backups, hub mode and hardening tests kept from Members.
+- **Server tests** (`server/tests`, 80): every "done when" below that can be checked without another app, end to end through the pages, plus the staff API, backups, hub mode and hardening tests kept from Members.
 - **Behind a real StudioHub and Caddy 2.10** (`server/tests/live`, 9): the hub provisions the account; a guest reads a public group; a customer signed in with **the hub's customer sign-in** confirms their age, posts and is joined; the gateway refuses a change without the customer's token; `group.joined` reaches the hub's activity feed; a hub automation runs `groups.add_person` and the person is in the private group when they first sign in.
 - **In a browser** (Chrome, by hand): the feed, a post, Discover, sign-up, a private group's card, About and Events, on a desktop and a phone. No page makes any request to another site: no YouTube or Vimeo before play, video pictures are kept here.
 - `ruff`, `mypy --strict`, the web app's `tsc` and build, the installer dry run (as CI runs them).
@@ -22,7 +22,7 @@ What's built and checked, step by step through [Groups-iterations.md](Groups-ite
 | 0.5 Paid & hidden | ✅ Built (standalone) | Members asked on each visit (10-minute trust), nightly re-check, revoked shows Deleted account, name restored when access returns, 24-hour grace when Members is down, nobody new on a failed check. Hidden: 404 on page, RSS, search, sitemap. **Behind StudioHub** it asks Members `access.check`, which Members doesn't answer yet (see below) |
 | 0.6 Moderation | ✅ Built | Hold for new members (default 1), held content seen only by its author and hosts, reports, Queue, mute, ban, word filter (all groups), soft delete purged after 30 days, audit log. Per-group word lists: not yet (all groups only) |
 | 0.7 Notifications | ✅ Built | Bell, immediate emails (replies, mentions, announcements), daily/weekly digest, per-group All · Highlights · Off, one-click unsubscribe per kind, all filtered through `can()` |
-| 0.8 Events, files & discovery | 🟡 Mostly | Manual events, I'm going, Next live session banner, 24 h and 1 h reminders, Files, About, Discover, FTS5 search filtered by access. **Not yet:** sessions from Bookings (needs Bookings' session feed) |
+| 0.8 Events, files & discovery | ✅ Built (0.2.0) | Manual events, I'm going, Next live session banner, 24 h and 1 h reminders, Files, About, Discover, FTS5 search filtered by access. **Classes from Bookings** (behind StudioHub): a group picks Bookings class types; every 15 minutes their classes come in, move when moved (reminders sent again) and are marked cancelled when gone. Needs Bookings 0.30.0 |
 | 0.9 Public reach & phone | ✅ Built | RSS, sitemap, titles, descriptions, canonical links and schema.org data on public posts, PWA manifest, phone layout (group switcher, four tabs, + button), three columns on a desktop |
 | 0.10 Members side | 🟡 Groups' part | `groups.list` answer (for Members' course picker) and `/g/me/groups` (My groups with unread counts). **Not yet:** Link a lesson, and every change in Members (no access to that repo this session) |
 | 0.11 StudioHub contract 2 | ✅ Built | Manifest with `customer_paths: ["/g/"]`, staff and customers from the gateway, events, actions, answers, the hub's mail, signed `/_studio/` calls |
@@ -44,5 +44,5 @@ What's built and checked, step by step through [Groups-iterations.md](Groups-ite
 |---|---|---|
 | members | An `access.check` answer for `groups` (`{email, product}` → `{has_access}`) | Paid groups behind StudioHub |
 | members | Group picker, buy page line, welcome email link, member home card, Discuss in the group, lesson picker API | 0.10 |
-| bookings | Session list and change feed; RSVP endpoint | 0.8 Bookings sessions |
+| bookings | 0.30.0: `classes.types`, and `type_id` on `classes.upcoming`, both answered for Groups. "I'm going" isn't sent back: booking stays with Members | 0.8 Bookings classes |
 | studio_hub | Design example renamed `groups.add_person`; catalog entry | 0.11, 1.0 |

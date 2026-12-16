@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import cleanup, hubevents, mailout, members_link, notify
+from . import bookings_link, cleanup, hubevents, mailout, members_link, notify
 from .worker import JOBS
 
-__all__ = ["JOBS", "cleanup", "hubevents", "mailout", "members_link", "notify"]
+__all__ = ["JOBS", "bookings_link", "cleanup", "hubevents", "mailout", "members_link", "notify"]
