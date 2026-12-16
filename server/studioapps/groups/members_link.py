@@ -199,3 +199,31 @@ def run(settings: Settings) -> None:
 
 
 JOBS.append(Job("members-recheck", 600, run))
+
+
+# ------------------------------------------------------------------------------------------
+# Link a lesson (iteration 0.10)
+
+# Tests replace this: () -> lessons.
+lesson_asker: Any = None
+
+
+def lessons(settings: Settings, where: Place) -> list[dict[str, str]]:
+    """Members' published lessons, for "Link a lesson" in a post: [{id, title, course, url}].
+    Only behind StudioHub (Members' `lessons.find`); empty if Members can't be asked."""
+    if lesson_asker is not None:
+        found: list[dict[str, str]] = lesson_asker()
+        return found
+    if not settings.hub:
+        return []
+    from .hubask import AskError, ask
+
+    try:
+        reply = ask(settings, where, "members", "lessons.find", {"limit": 50})
+    except AskError:
+        return []
+    return [
+        {k: str(x.get(k, "")) for k in ("id", "title", "course", "url")}
+        for x in reply.get("lessons", [])
+        if isinstance(x, dict) and x.get("id") and str(x.get("url", "")).startswith(("https://", "http://"))
+    ]

@@ -285,7 +285,10 @@ def group_feed(ctx: C, slug: str, sort: str = "", before: str = "") -> Response:
         if access.can(ctx.viewer, "read", group)
         else ([], "")
     )
-    response = group_page(ctx, group, "group.html", "", posts=shown, cursor=cursor, sort=sort)
+    lessons = []
+    if group["access"] == "paid" and access.can(ctx.viewer, "post", group):
+        lessons = members_link.lessons(ctx.settings, ctx.where)
+    response = group_page(ctx, group, "group.html", "", posts=shown, cursor=cursor, sort=sort, lessons=lessons)
     _mark_joined_notice(ctx, group)
     return response
 

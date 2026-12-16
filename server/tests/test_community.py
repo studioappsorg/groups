@@ -583,3 +583,32 @@ def test_account_data_and_deletion(client: TestClient, settings: Settings, staff
     with other(settings) as guest:
         page = guest.get("/g/morning-flow").text
         assert "Keep this" in page and "Deleted account" in page and "Sam Lee" not in page
+
+
+def test_link_a_lesson_in_a_course_group(client: TestClient, settings: Settings, staff: Any) -> None:
+    """0.10: in a course (paid) group, a post can link a lesson from Members; its card says which
+    course, and opens the lesson in the member area (which decides who may see it)."""
+    make_group(client, staff, name="Foundations", access="paid", visibility="hidden",
+               products=[{"id": "prd_1", "name": "Foundations"}])  # fmt: skip
+    lesson = {
+        "id": "les_1",
+        "title": "Breathing",
+        "course": "Foundations",
+        "url": "https://x.example/members/my/lesson/les_1",
+    }
+    members_link.asker = lambda *_: True
+    members_link.lesson_asker = lambda: [lesson]
+    try:
+        sam = sign_up(client, settings)
+        page = client.get("/g/foundations").text
+        assert "Link a lesson" in page and "Foundations: Breathing" in page
+        r = client.post("/g/foundations/posts", data={"csrf": sam, "body": "This one helped me", "lesson": "les_1"})
+        assert r.status_code == 200
+        feed = client.get("/g/foundations").text
+        assert 'class="lessoncard" href="https://x.example/members/my/lesson/les_1"' in feed
+        assert "A lesson in Foundations" in feed
+        bad = client.post("/g/foundations/posts", data={"csrf": sam, "body": "x", "lesson": "les_gone"})
+        assert bad.status_code == 422
+    finally:
+        members_link.asker = None
+        members_link.lesson_asker = None

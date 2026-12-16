@@ -86,11 +86,21 @@ async def new_post(ctx: C, request: Request, slug: str) -> Response:
         raise ProblemError(429, "slow-down", "That's a lot of posts", "Wait a while before posting again.")
     pictures = await _uploads(form, "photos")
     files = await _uploads(form, "file")
+    lesson = None
+    wanted = str(form.get("lesson", ""))[:100]
+    if wanted:
+        from .. import members_link
+
+        found = next((x for x in members_link.lessons(ctx.settings, ctx.where) if x["id"] == wanted), None)
+        if found is None:
+            raise ProblemError(422, "no-lesson", "That lesson isn't there any more", "Choose another one.")
+        lesson = {"title": found["title"], "course": found["course"], "url": found["url"]}
     draft = posts.Draft(
         body=str(form.get("body", ""))[: posts.MAX_BODY + 1],
         video_url=str(form.get("video", ""))[:500],
         pictures=pictures,
         file=files[0] if files else None,
+        lesson=lesson,
     )
     host = ctx.viewer.is_host(group["id"])
     with transaction(ctx.conn):
