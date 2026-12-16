@@ -25,6 +25,7 @@ from .api import (
 )
 from .config import Settings
 from .db import migrate
+from .limits import CommunityRequestLimit
 
 log = logging.getLogger("groups")
 
@@ -122,6 +123,7 @@ def create_app(config: Settings | None = None) -> FastAPI:
         app.include_router(studio_router(config, hub_keys(config)))
 
     app.include_router(web.router, prefix=prefix)  # last: it answers every other GET with the web app
+    app.add_middleware(CommunityRequestLimit, prefix=prefix)
     if config.hub:
         # Outermost first: only the gateway may say who someone is, then each request is for
         # the account and person it names.

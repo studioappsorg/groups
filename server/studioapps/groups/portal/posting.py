@@ -71,7 +71,7 @@ async def _uploads(form: Any, name: str) -> list[media.Upload]:
 
 @routes.post("/{slug}/posts")
 async def new_post(ctx: C, request: Request, slug: str) -> Response:
-    form = await request.form()
+    form = await request.form(max_files=posts.MAX_PICTURES + 1, max_fields=50)
     group = open_group(ctx, slug)
     back = f"/{slug}"
     if ctx.person is None:
@@ -150,7 +150,7 @@ def new_comment(
     host = ctx.viewer.is_host(group["id"])
     with transaction(ctx.conn):
         member = _auto_join(ctx, group, person)
-        comment = posts.create_comment(ctx.conn, post, group, person, member, host, body, parent)
+        comment = posts.create_comment(ctx.conn, post, group, person, member, host, body, parent, ctx.where)
         if comment["status"] == "published":
             if not host:
                 posts.counted_published(ctx.conn, group["id"], person["id"])
@@ -186,6 +186,12 @@ def like(ctx: C, request: Request, slug: str, kind: str, target_id: str, csrf: C
     return ctx.go(f"/{slug}/posts/{post['id']}#{anchor}" if target == "comment" else f"/{slug}#{anchor}")
 
 
+def _may_still_write(ctx: Ctx, group: sqlite3.Row) -> None:
+    """Editing is writing: someone muted, banned or no longer let in can't change what they wrote."""
+    if ctx.viewer.banned(group["id"]) or ctx.viewer.muted(group["id"]) or not access.can(ctx.viewer, "read", group):
+        raise ProblemError(403, "cant-edit", "You can't edit here now")
+
+
 @routes.post("/{slug}/posts/{post_id}/edit")
 def edit_post(
     ctx: C, slug: str, post_id: str, csrf: Csrf, body: Annotated[str, Form(max_length=posts.MAX_BODY + 100)]
@@ -195,6 +201,7 @@ def edit_post(
     post = _post(ctx, group, post_id)
     if post["author_id"] != person["id"]:
         raise ProblemError(403, "not-yours", "Only its author can edit a post")
+    _may_still_write(ctx, group)
     with transaction(ctx.conn):
         posts.edit_post(ctx.conn, post, body)
     return ctx.go(f"/{slug}/posts/{post_id}")
@@ -244,6 +251,7 @@ def edit_comment(
     c, post = _comment(ctx, group, comment_id)
     if c["author_id"] != person["id"]:
         raise ProblemError(403, "not-yours", "Only its author can edit a comment")
+    _may_still_write(ctx, group)
     with transaction(ctx.conn):
         posts.edit_comment(ctx.conn, c, group["id"], body)
     return ctx.go(f"/{slug}/posts/{post['id']}#{comment_id}")

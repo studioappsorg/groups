@@ -28,13 +28,17 @@ def ensure_person(conn: sqlite3.Connection, customer_id: str, email: str, name: 
     """Groups' profile of a customer, made the first time they're seen. Call inside a transaction."""
     row = conn.execute("SELECT * FROM people WHERE id = ?", (customer_id,)).fetchone()
     if row is None:
-        # Their email may already be here under an older id (an install that moved into a hub).
+        # Their email may already be here under another id: an install that moved into a hub, or
+        # the demo's sample people before they first sign in. They keep what's theirs.
         conn.execute("DELETE FROM people WHERE email = ? AND id != ? AND deleted_at IS NOT NULL", (email, customer_id))
-        conn.execute(
-            "INSERT INTO people (id, email, name, created_at) VALUES (?, ?, ?, ?)"
-            " ON CONFLICT (email) DO UPDATE SET id = excluded.id",
-            (customer_id, email, name.strip()[:80], now()),
-        )
+        earlier = conn.execute("SELECT id FROM people WHERE email = ?", (email,)).fetchone()
+        if earlier is not None:
+            rekey(conn, earlier["id"], customer_id)
+        else:
+            conn.execute(
+                "INSERT INTO people (id, email, name, created_at) VALUES (?, ?, ?, ?)",
+                (customer_id, email, name.strip()[:80], now()),
+            )
     elif row["deleted_at"]:  # they deleted their profile here, and have come back (a hub sign-in)
         conn.execute(
             "UPDATE people SET email = ?, name = ?, deleted_at = NULL WHERE id = ?",
@@ -47,6 +51,32 @@ def ensure_person(conn: sqlite3.Connection, customer_id: str, email: str, name: 
         )
     found: sqlite3.Row = conn.execute("SELECT * FROM people WHERE id = ?", (customer_id,)).fetchone()
     return found
+
+
+PERSON_COLUMNS = (
+    ("memberships", "person_id"), ("posts", "author_id"), ("posts", "removed_by"), ("comments", "author_id"),
+    ("comments", "removed_by"), ("reactions", "person_id"), ("mentions", "person_id"), ("event_rsvps", "person_id"),
+    ("reports", "reporter_id"), ("reports", "resolved_by"), ("notifications", "person_id"), ("email_off", "person_id"),
+    ("media", "owner_id"), ("media", "created_by"), ("invites", "created_by"), ("mod_actions", "actor_id"),
+)  # fmt: skip
+"""Every column that holds a person's id."""
+
+
+def rekey(conn: sqlite3.Connection, old: str, new: str) -> None:
+    """Give a person a new id, and everything of theirs with it. Call inside a transaction."""
+    conn.execute("UPDATE people SET email = '~' || email WHERE id = ?", (old,))
+    conn.execute(
+        "INSERT INTO people (id, email, name, avatar_asset, timezone, age_confirmed, terms_at, newsletter_at, digest,"
+        " created_at) SELECT ?, substr(email, 2), name, avatar_asset, timezone, age_confirmed, terms_at, newsletter_at,"
+        " digest, created_at FROM people WHERE id = ?",
+        (new, old),
+    )  # fmt: skip
+    for table, column in PERSON_COLUMNS:
+        if (table, column) == ("media", "owner_id"):
+            conn.execute("UPDATE media SET owner_id = ? WHERE owner_type = 'person' AND owner_id = ?", (new, old))
+        else:
+            conn.execute(f"UPDATE OR IGNORE {table} SET {column} = ? WHERE {column} = ?", (new, old))
+    conn.execute("DELETE FROM people WHERE id = ?", (old,))
 
 
 def of(conn: sqlite3.Connection, group_id: str, person_id: str) -> sqlite3.Row | None:

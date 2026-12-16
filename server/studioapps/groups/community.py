@@ -8,6 +8,7 @@ visible. Course groups start Paid + Hidden.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 from typing import Annotated, Any, Literal
@@ -30,6 +31,15 @@ RESERVED = {"m", "s", "static", "signin", "signup", "signout", "link", "account"
 
 SLUG = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 MAX_RULES = 20
+
+
+def max_groups() -> int:
+    """How many groups an account may have (GROUPS_MAX_GROUPS; 100 unless set). A sanity limit,
+    and the hosted service's, not a price."""
+    try:
+        return max(1, int(os.environ.get("GROUPS_MAX_GROUPS", "100")))
+    except ValueError:
+        return 100
 
 
 def slugify(text: str) -> str:

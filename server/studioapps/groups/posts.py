@@ -88,6 +88,8 @@ def video_of(url: str) -> Embed | None:
         found = Embed("vimeo", m.group(1), m.group(2) or "", url=url)
         if not found.hash:
             found.hash = (parse_qs(urlsplit(url).query).get("h") or [""])[0][:20]
+        if not re.fullmatch(r"[0-9a-f]*", found.hash):
+            found.hash = ""
         return found
     return None
 
@@ -151,7 +153,7 @@ class _Meta(HTMLParser):
 
 def _client() -> httpx.Client:
     return httpx.Client(
-        transport=transport, timeout=5, follow_redirects=False,
+        transport=transport or netguard.guarded_transport(), timeout=5, follow_redirects=False, trust_env=False,
         headers={"User-Agent": "Mozilla/5.0 (compatible; StudioAppsGroups/1; link preview)"},
     )  # fmt: skip
 
@@ -221,6 +223,21 @@ def preview(conn: sqlite3.Connection, url: str) -> dict[str, str]:
         (url, json.dumps(data), now()),
     )
     return data
+
+
+def keep_picture(conn: sqlite3.Connection, where: Place, found: dict[str, str], post_id: str, by: str) -> str:
+    """A preview's picture, fetched once now and kept with the post, so readers never load
+    anything from the linked site. Returns the preview as stored (without the outside address)."""
+    image = found.pop("image", "")
+    if image:
+        try:
+            raw = _get_bytes(image, media.MAX_PICTURE)
+            row = media.save_picture(conn, where, media.Upload("preview.jpg", "image/jpeg", raw), "post", post_id, by)
+            conn.execute("UPDATE media SET position = -1 WHERE id = ?", (row["id"],))
+            found["picture"] = row["id"]
+        except (httpx.HTTPError, netguard.BlockedAddress, ProblemError, ValueError):
+            pass  # shown without a picture
+    return json.dumps(found) if found else ""
 
 
 # ------------------------------------------------------------------------------------------
@@ -338,9 +355,12 @@ def create_post(
     conn.execute(
         "INSERT INTO posts (id, group_id, author_id, as_host, body, status, link_preview, lesson_ref, activity_at,"
         " created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (post_id, group["id"], author["id"], int(host), body, status, json.dumps(link_preview) if link_preview else "",
+        (post_id, group["id"], author["id"], int(host), body, status, "",
          json.dumps(draft.lesson) if draft.lesson else "", now(), now()),
     )  # fmt: skip
+    if link_preview:
+        stored = keep_picture(conn, where, dict(link_preview), post_id, author["id"])
+        conn.execute("UPDATE posts SET link_preview = ? WHERE id = ?", (stored, post_id))
     if video is not None:
         _video_details(conn, where, video, post_id, author["id"])
         conn.execute("UPDATE posts SET embed = ? WHERE id = ?", (video.as_json(), post_id))
@@ -371,7 +391,7 @@ def edit_post(conn: sqlite3.Connection, post: sqlite3.Row, body: str) -> None:
 
 def create_comment(
     conn: sqlite3.Connection, post: sqlite3.Row, group: sqlite3.Row, author: sqlite3.Row,
-    membership_row: sqlite3.Row | None, host: bool, body: str, parent_id: str = "",
+    membership_row: sqlite3.Row | None, host: bool, body: str, parent_id: str = "", where: Place | None = None,
 ) -> sqlite3.Row:  # fmt: skip
     """Call inside a transaction. A reply to a reply becomes a reply to its comment (one level)."""
     body = body.strip()
@@ -401,8 +421,16 @@ def create_comment(
         "INSERT INTO comments (id, post_id, parent_id, author_id, as_host, body, link_preview, status, created_at)"
         " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (comment_id, post["id"], parent["id"] if parent else None, author["id"], int(host), body,
-         json.dumps(link_preview) if link_preview else "", status, now()),
+         "", status, now()),
     )  # fmt: skip
+    if link_preview:
+        shown = dict(link_preview)
+        stored = (
+            keep_picture(conn, where, shown, post["id"], author["id"])
+            if where
+            else json.dumps({k: v for k, v in shown.items() if k != "image"})
+        )
+        conn.execute("UPDATE comments SET link_preview = ? WHERE id = ?", (stored, comment_id))
     if status == "published":
         recount(conn, post["id"])
         conn.execute("UPDATE posts SET activity_at = ? WHERE id = ?", (now(), post["id"]))

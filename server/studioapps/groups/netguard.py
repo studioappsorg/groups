@@ -11,7 +11,12 @@ from __future__ import annotations
 import ipaddress
 import os
 import socket
+from collections.abc import Iterable
+from typing import Any
 from urllib.parse import urlsplit
+
+import httpcore
+import httpx
 
 
 class BlockedAddress(Exception):
@@ -57,3 +62,31 @@ def check_resolved(url: str) -> None:
     for info in infos:
         if _private(str(info[4][0])):
             raise BlockedAddress(parts.hostname or "")
+
+
+class _PinnedBackend(httpcore.SyncBackend):
+    """Connects only to the public address it has just checked, so a name can't answer with a
+    public address for the check and a private one for the call (DNS rebinding). TLS still
+    checks the certificate against the name."""
+
+    def connect_tcp(
+        self, host: str, port: int, timeout: float | None = None, local_address: str | None = None,
+        socket_options: Iterable[Any] | None = None,
+    ) -> httpcore.NetworkStream:  # fmt: skip
+        if _allowed():
+            return super().connect_tcp(host, port, timeout, local_address, socket_options)
+        try:
+            infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except (OSError, UnicodeError) as exc:
+            raise httpcore.ConnectError(str(exc)) from exc
+        addresses = [str(info[4][0]) for info in infos]
+        if not addresses or any(_private(a) for a in addresses):
+            raise BlockedAddress(host)
+        return super().connect_tcp(addresses[0], port, timeout, local_address, socket_options)
+
+
+def guarded_transport() -> httpx.HTTPTransport:
+    """An httpx transport that only reaches public internet addresses, checked as it connects."""
+    transport = httpx.HTTPTransport(trust_env=False, retries=0)
+    transport._pool._network_backend = _PinnedBackend()
+    return transport

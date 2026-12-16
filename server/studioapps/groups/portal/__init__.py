@@ -44,7 +44,12 @@ COOKIE = customers.COOKIE
 
 routes = APIRouter(include_in_schema=False)
 _markdown = (
-    MarkdownIt("commonmark", {"html": False, "linkify": True, "breaks": True}).enable("linkify").enable("strikethrough")
+    MarkdownIt("commonmark", {"html": False, "linkify": True, "breaks": True})
+    .enable("linkify")
+    .enable("strikethrough")
+    # No ![pictures](from elsewhere): they'd tell another site who reads the group. People
+    # upload pictures instead, and links show as links.
+    .disable("image")
 )
 
 

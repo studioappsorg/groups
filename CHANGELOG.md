@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0
+
+- **The demo:** Groups loads the Demo module's sample yoga studio (StudioHub's demo accounts): a public
+  Studio News group, the Members' Circle opened by its class packs, posts, replies, likes and
+  events. Sample people who later sign in for real keep what's theirs. Format: `docs/Demo-format.md`.
+- **Security review** (`docs/Security-Review.md`). Link-preview pictures are kept with the post and
+  pictures in Markdown show as links, so nothing in a group loads from another site; link previews
+  can't be pointed at the server's own network by a name that changes its answer; people who are
+  muted, banned or no longer let in can't edit what they wrote; Vimeo links are checked more closely.
+- **Limits:** a request to the community can't be bigger than the largest post; up to 100 groups per
+  account (`GROUPS_MAX_GROUPS`).
+- Someone whose customer id changes (an install moving into StudioHub) keeps their memberships,
+  posts and likes.
+
 ## 0.4.0
 
 - **Reports** in the staff app: everything reported across your groups, with the thread it's in.

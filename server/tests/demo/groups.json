@@ -1,0 +1,3666 @@
+{
+ "format": 1,
+ "business": {
+  "name": "Swan River Yoga",
+  "time_zone": "Australia/Perth",
+  "currency": "AUD"
+ },
+ "people": {},
+ "refs": {
+  "members.pack-intro": "prd_INTRO",
+  "members.pack-five": "prd_FIVE",
+  "members.pack-ten": "prd_TEN",
+  "members.pack-twenty": "prd_TWENTY",
+  "members.pack-unlimited": "prd_UNLIMITED"
+ },
+ "records": {
+  "staff": [
+   {
+    "key": "alex",
+    "name": "Alex Morgan",
+    "email": "alex@swanriveryoga.example"
+   },
+   {
+    "key": "priya",
+    "name": "Priya Nair",
+    "email": "user@swanriveryoga.example"
+   },
+   {
+    "key": "mei",
+    "name": "Mei Tanaka",
+    "email": "mei@swanriveryoga.example"
+   },
+   {
+    "key": "tom",
+    "name": "Tom Becker",
+    "email": "tom@swanriveryoga.example"
+   },
+   {
+    "key": "lena",
+    "name": "Lena Fischer",
+    "email": "lena@swanriveryoga.example"
+   }
+  ],
+  "people": [
+   {
+    "key": "daniel",
+    "name": "Daniel Reyes",
+    "email": "daniel.reyes@mail.example",
+    "created_at": "2026-07-09T02:00:00Z"
+   },
+   {
+    "key": "liam",
+    "name": "Liam O'Connor",
+    "email": "liam.oconnor@mail.example",
+    "created_at": "2026-09-03T02:00:00Z"
+   },
+   {
+    "key": "member-000",
+    "name": "Callum Kennedy",
+    "email": "callum.kennedy@post.example",
+    "created_at": "2026-08-30T02:35:00Z"
+   },
+   {
+    "key": "member-001",
+    "name": "Isaac Park",
+    "email": "isaac.park@home.example",
+    "created_at": "2026-01-12T07:50:00Z"
+   },
+   {
+    "key": "member-002",
+    "name": "Charlotte Patel",
+    "email": "charlotte.patel@mail.example",
+    "created_at": "2026-06-16T07:35:00Z"
+   },
+   {
+    "key": "member-004",
+    "name": "Diego Li",
+    "email": "diego.li@inbox.example",
+    "created_at": "2026-09-10T00:35:00Z"
+   },
+   {
+    "key": "member-006",
+    "name": "Leila Costa",
+    "email": "leila.costa@studio.example",
+    "created_at": "2026-08-13T01:35:00Z"
+   },
+   {
+    "key": "member-007",
+    "name": "Ava Park",
+    "email": "ava.park@mail.example",
+    "created_at": "2026-07-24T03:05:00Z"
+   },
+   {
+    "key": "member-008",
+    "name": "Hana Kaur",
+    "email": "hana.kaur@mail.example",
+    "created_at": "2026-01-24T02:05:00Z"
+   },
+   {
+    "key": "member-009",
+    "name": "Matilda Chen",
+    "email": "matilda.chen@home.example",
+    "created_at": "2026-02-11T00:35:00Z"
+   },
+   {
+    "key": "member-010",
+    "name": "Isla Smith",
+    "email": "isla.smith@home.example",
+    "created_at": "2026-11-03T12:35:00Z"
+   },
+   {
+    "key": "member-011",
+    "name": "Mia Walker",
+    "email": "mia.walker@home.example",
+    "created_at": "2026-01-19T03:35:00Z"
+   },
+   {
+    "key": "member-012",
+    "name": "Aaron Hall",
+    "email": "aaron.hall@studio.example",
+    "created_at": "2026-06-06T11:05:00Z"
+   },
+   {
+    "key": "member-015",
+    "name": "Diego King",
+    "email": "diego.king@mail.example",
+    "created_at": "2026-05-12T10:20:00Z"
+   },
+   {
+    "key": "member-016",
+    "name": "Aaron Jackson",
+    "email": "aaron.jackson@home.example",
+    "created_at": "2026-10-23T02:05:00Z"
+   },
+   {
+    "key": "member-018",
+    "name": "Jack Martin",
+    "email": "jack.martin@post.example",
+    "created_at": "2026-09-30T23:05:00Z"
+   },
+   {
+    "key": "member-019",
+    "name": "Oliver Jackson",
+    "email": "oliver.jackson@studio.example",
+    "created_at": "2026-10-18T09:35:00Z"
+   },
+   {
+    "key": "member-020",
+    "name": "Diego Haddad",
+    "email": "diego.haddad@home.example",
+    "created_at": "2026-09-22T06:20:00Z"
+   },
+   {
+    "key": "member-021",
+    "name": "Omar Wilson",
+    "email": "omar.wilson@mail.example",
+    "created_at": "2026-09-15T23:20:00Z"
+   },
+   {
+    "key": "member-022",
+    "name": "Priyanka Park",
+    "email": "priyanka.park@studio.example",
+    "created_at": "2026-09-17T02:20:00Z"
+   },
+   {
+    "key": "member-024",
+    "name": "Leila Quinn",
+    "email": "leila.quinn@inbox.example",
+    "created_at": "2026-11-03T04:20:00Z"
+   },
+   {
+    "key": "member-025",
+    "name": "Henry Roberts",
+    "email": "henry.roberts@mail.example",
+    "created_at": "2026-10-03T11:35:00Z"
+   },
+   {
+    "key": "member-029",
+    "name": "Samuel Russo",
+    "email": "samuel.russo@studio.example",
+    "created_at": "2026-05-05T08:20:00Z"
+   },
+   {
+    "key": "member-030",
+    "name": "Ethan Martin",
+    "email": "ethan.martin@home.example",
+    "created_at": "2026-03-12T11:35:00Z"
+   },
+   {
+    "key": "member-031",
+    "name": "Ruby Jackson",
+    "email": "ruby.jackson@inbox.example",
+    "created_at": "2026-08-19T03:05:00Z"
+   },
+   {
+    "key": "member-033",
+    "name": "Lily Park",
+    "email": "lily.park@studio.example",
+    "created_at": "2026-10-28T09:50:00Z"
+   },
+   {
+    "key": "member-034",
+    "name": "Sienna Hall",
+    "email": "sienna.hall@inbox.example",
+    "created_at": "2026-06-02T08:35:00Z"
+   },
+   {
+    "key": "member-036",
+    "name": "Diego Green",
+    "email": "diego.green@studio.example",
+    "created_at": "2026-07-31T06:35:00Z"
+   },
+   {
+    "key": "member-037",
+    "name": "Mateo Mitchell",
+    "email": "mateo.mitchell@home.example",
+    "created_at": "2026-07-29T05:20:00Z"
+   },
+   {
+    "key": "member-038",
+    "name": "Kai Kaur",
+    "email": "kai.kaur@mail.example",
+    "created_at": "2026-09-04T23:50:00Z"
+   },
+   {
+    "key": "member-039",
+    "name": "Tariq Byrne",
+    "email": "tariq.byrne@home.example",
+    "created_at": "2026-07-28T05:20:00Z"
+   },
+   {
+    "key": "member-040",
+    "name": "Ananya Mitchell",
+    "email": "ananya.mitchell@mail.example",
+    "created_at": "2026-01-19T07:50:00Z"
+   },
+   {
+    "key": "member-042",
+    "name": "Lucas Martin",
+    "email": "lucas.martin@home.example",
+    "created_at": "2026-06-19T06:50:00Z"
+   },
+   {
+    "key": "member-044",
+    "name": "Rohan Tran",
+    "email": "rohan.tran@post.example",
+    "created_at": "2026-08-12T04:50:00Z"
+   },
+   {
+    "key": "member-045",
+    "name": "Diego Wilson",
+    "email": "diego.wilson@studio.example",
+    "created_at": "2026-07-15T05:20:00Z"
+   },
+   {
+    "key": "member-046",
+    "name": "Yuki Taylor",
+    "email": "yuki.taylor@mail.example",
+    "created_at": "2026-08-21T03:20:00Z"
+   },
+   {
+    "key": "member-047",
+    "name": "Minh Martin",
+    "email": "minh.martin@inbox.example",
+    "created_at": "2026-01-26T02:50:00Z"
+   },
+   {
+    "key": "member-048",
+    "name": "Henry Green",
+    "email": "henry.green@mail.example",
+    "created_at": "2026-02-17T10:35:00Z"
+   },
+   {
+    "key": "member-049",
+    "name": "Jasmine Robinson",
+    "email": "jasmine.robinson@inbox.example",
+    "created_at": "2026-11-11T23:20:00Z"
+   },
+   {
+    "key": "member-050",
+    "name": "Hannah Russo",
+    "email": "hannah.russo@inbox.example",
+    "created_at": "2026-11-09T02:50:00Z"
+   },
+   {
+    "key": "member-051",
+    "name": "Tariq Tran",
+    "email": "tariq.tran@mail.example",
+    "created_at": "2026-07-29T03:35:00Z"
+   },
+   {
+    "key": "member-052",
+    "name": "James Patel",
+    "email": "james.patel@post.example",
+    "created_at": "2026-08-28T23:05:00Z"
+   },
+   {
+    "key": "member-053",
+    "name": "Lucas Smith",
+    "email": "lucas.smith@mail.example",
+    "created_at": "2026-07-29T06:05:00Z"
+   },
+   {
+    "key": "member-054",
+    "name": "Diego Wright",
+    "email": "diego.wright@studio.example",
+    "created_at": "2026-08-01T04:05:00Z"
+   },
+   {
+    "key": "member-055",
+    "name": "Hannah Rossi",
+    "email": "hannah.rossi@home.example",
+    "created_at": "2026-06-25T08:20:00Z"
+   },
+   {
+    "key": "member-056",
+    "name": "Callum Young",
+    "email": "callum.young@mail.example",
+    "created_at": "2026-07-03T02:50:00Z"
+   },
+   {
+    "key": "member-057",
+    "name": "Georgia Brown",
+    "email": "georgia.brown@mail.example",
+    "created_at": "2026-07-27T05:05:00Z"
+   },
+   {
+    "key": "member-058",
+    "name": "Sienna Harris",
+    "email": "sienna.harris@post.example",
+    "created_at": "2026-06-08T11:50:00Z"
+   },
+   {
+    "key": "member-059",
+    "name": "Leila Roberts",
+    "email": "leila.roberts@mail.example",
+    "created_at": "2026-01-07T05:50:00Z"
+   },
+   {
+    "key": "member-060",
+    "name": "Ben Wood",
+    "email": "ben.wood@inbox.example",
+    "created_at": "2026-01-07T08:35:00Z"
+   },
+   {
+    "key": "member-062",
+    "name": "Noah Park",
+    "email": "noah.park@post.example",
+    "created_at": "2026-04-23T07:35:00Z"
+   },
+   {
+    "key": "member-063",
+    "name": "Duc Wilson",
+    "email": "duc.wilson@post.example",
+    "created_at": "2026-03-22T01:50:00Z"
+   },
+   {
+    "key": "member-064",
+    "name": "Jack Brown",
+    "email": "jack.brown@studio.example",
+    "created_at": "2026-05-09T03:05:00Z"
+   },
+   {
+    "key": "member-065",
+    "name": "Diego Hall",
+    "email": "diego.hall@home.example",
+    "created_at": "2026-10-04T04:05:00Z"
+   },
+   {
+    "key": "member-067",
+    "name": "Hannah Doyle",
+    "email": "hannah.doyle@post.example",
+    "created_at": "2026-04-12T02:35:00Z"
+   },
+   {
+    "key": "member-068",
+    "name": "Sophie Kim",
+    "email": "sophie.kim@inbox.example",
+    "created_at": "2026-07-26T06:20:00Z"
+   },
+   {
+    "key": "member-069",
+    "name": "Joshua Byrne",
+    "email": "joshua.byrne@studio.example",
+    "created_at": "2025-12-28T09:20:00Z"
+   },
+   {
+    "key": "member-070",
+    "name": "Hiroshi Ryan",
+    "email": "hiroshi.ryan@post.example",
+    "created_at": "2026-04-10T08:35:00Z"
+   },
+   {
+    "key": "member-071",
+    "name": "Hiroshi Davis",
+    "email": "hiroshi.davis@mail.example",
+    "created_at": "2026-06-24T00:50:00Z"
+   },
+   {
+    "key": "member-072",
+    "name": "Duc Wood",
+    "email": "duc.wood@mail.example",
+    "created_at": "2026-07-22T11:50:00Z"
+   },
+   {
+    "key": "member-073",
+    "name": "Mateo Sato",
+    "email": "mateo.sato@home.example",
+    "created_at": "2026-01-07T03:35:00Z"
+   },
+   {
+    "key": "member-074",
+    "name": "Ava Walker",
+    "email": "ava.walker@inbox.example",
+    "created_at": "2026-08-13T05:20:00Z"
+   },
+   {
+    "key": "member-075",
+    "name": "Thomas Fraser",
+    "email": "thomas.fraser@mail.example",
+    "created_at": "2026-11-23T08:20:00Z"
+   },
+   {
+    "key": "member-077",
+    "name": "Mia Edwards",
+    "email": "mia.edwards@post.example",
+    "created_at": "2026-06-14T06:20:00Z"
+   },
+   {
+    "key": "member-080",
+    "name": "Henry Stewart",
+    "email": "henry.stewart@mail.example",
+    "created_at": "2026-09-15T02:35:00Z"
+   },
+   {
+    "key": "member-081",
+    "name": "Matilda Hall",
+    "email": "matilda.hall@post.example",
+    "created_at": "2026-04-27T11:50:00Z"
+   },
+   {
+    "key": "member-083",
+    "name": "Charlotte Jones",
+    "email": "charlotte.jones@home.example",
+    "created_at": "2026-10-13T05:35:00Z"
+   },
+   {
+    "key": "member-085",
+    "name": "Joshua Chen",
+    "email": "joshua.chen@post.example",
+    "created_at": "2026-03-15T00:05:00Z"
+   },
+   {
+    "key": "member-086",
+    "name": "Minh Shaw",
+    "email": "minh.shaw@post.example",
+    "created_at": "2026-11-26T10:35:00Z"
+   },
+   {
+    "key": "member-087",
+    "name": "Harper Edwards",
+    "email": "harper.edwards@post.example",
+    "created_at": "2026-04-14T12:35:00Z"
+   },
+   {
+    "key": "member-088",
+    "name": "Hiroshi Clarke",
+    "email": "hiroshi.clarke@mail.example",
+    "created_at": "2026-03-25T11:05:00Z"
+   },
+   {
+    "key": "member-090",
+    "name": "Ava Davis",
+    "email": "ava.davis@post.example",
+    "created_at": "2026-02-04T11:50:00Z"
+   },
+   {
+    "key": "member-092",
+    "name": "Ben Shaw",
+    "email": "ben.shaw@studio.example",
+    "created_at": "2026-02-10T10:35:00Z"
+   },
+   {
+    "key": "member-093",
+    "name": "Sophie Campbell",
+    "email": "sophie.campbell@post.example",
+    "created_at": "2026-02-01T09:05:00Z"
+   },
+   {
+    "key": "member-094",
+    "name": "Chloe Campbell",
+    "email": "chloe.campbell@inbox.example",
+    "created_at": "2026-06-09T04:50:00Z"
+   },
+   {
+    "key": "member-095",
+    "name": "Ethan Taylor",
+    "email": "ethan.taylor@studio.example",
+    "created_at": "2026-06-16T12:50:00Z"
+   },
+   {
+    "key": "member-096",
+    "name": "Leo Johnson",
+    "email": "leo.johnson@studio.example",
+    "created_at": "2026-01-29T05:50:00Z"
+   },
+   {
+    "key": "member-097",
+    "name": "Evie Patel",
+    "email": "evie.patel@home.example",
+    "created_at": "2026-02-16T10:20:00Z"
+   },
+   {
+    "key": "member-099",
+    "name": "Freya Byrne",
+    "email": "freya.byrne@home.example",
+    "created_at": "2026-05-27T06:20:00Z"
+   },
+   {
+    "key": "member-100",
+    "name": "Ryan Smith",
+    "email": "ryan.smith@inbox.example",
+    "created_at": "2026-01-04T11:35:00Z"
+   },
+   {
+    "key": "member-102",
+    "name": "Evie Ryan",
+    "email": "evie.ryan@studio.example",
+    "created_at": "2026-02-01T00:35:00Z"
+   },
+   {
+    "key": "member-103",
+    "name": "Diego Moore",
+    "email": "diego.moore@inbox.example",
+    "created_at": "2026-03-21T08:35:00Z"
+   },
+   {
+    "key": "member-104",
+    "name": "Ava Patel",
+    "email": "ava.patel@post.example",
+    "created_at": "2026-04-23T04:35:00Z"
+   },
+   {
+    "key": "member-105",
+    "name": "Diego Kelly",
+    "email": "diego.kelly@post.example",
+    "created_at": "2026-07-04T04:05:00Z"
+   },
+   {
+    "key": "member-106",
+    "name": "Zoe Shaw",
+    "email": "zoe.shaw@home.example",
+    "created_at": "2026-04-14T11:50:00Z"
+   },
+   {
+    "key": "member-107",
+    "name": "Sophie Wilson",
+    "email": "sophie.wilson@studio.example",
+    "created_at": "2026-08-06T09:05:00Z"
+   },
+   {
+    "key": "member-108",
+    "name": "Mateo Davis",
+    "email": "mateo.davis@studio.example",
+    "created_at": "2026-05-15T05:50:00Z"
+   },
+   {
+    "key": "member-111",
+    "name": "Freya Roberts",
+    "email": "freya.roberts@inbox.example",
+    "created_at": "2026-10-01T05:05:00Z"
+   },
+   {
+    "key": "member-112",
+    "name": "Duc Moore",
+    "email": "duc.moore@home.example",
+    "created_at": "2026-06-15T12:50:00Z"
+   },
+   {
+    "key": "member-115",
+    "name": "Ananya Stewart",
+    "email": "ananya.stewart@studio.example",
+    "created_at": "2026-02-24T08:50:00Z"
+   },
+   {
+    "key": "member-116",
+    "name": "Lucas Campbell",
+    "email": "lucas.campbell@mail.example",
+    "created_at": "2026-08-07T05:05:00Z"
+   },
+   {
+    "key": "member-118",
+    "name": "Isla Campbell",
+    "email": "isla.campbell@home.example",
+    "created_at": "2026-11-21T12:20:00Z"
+   },
+   {
+    "key": "member-120",
+    "name": "Mia Smith",
+    "email": "mia.smith@inbox.example",
+    "created_at": "2026-02-07T06:35:00Z"
+   },
+   {
+    "key": "member-123",
+    "name": "Leila Smith",
+    "email": "leila.smith@studio.example",
+    "created_at": "2026-03-28T10:20:00Z"
+   },
+   {
+    "key": "member-124",
+    "name": "Charlotte Kim",
+    "email": "charlotte.kim@post.example",
+    "created_at": "2026-09-24T04:20:00Z"
+   },
+   {
+    "key": "member-125",
+    "name": "Maya Russo",
+    "email": "maya.russo@inbox.example",
+    "created_at": "2026-11-29T06:50:00Z"
+   },
+   {
+    "key": "member-127",
+    "name": "Thomas Hughes",
+    "email": "thomas.hughes@studio.example",
+    "created_at": "2026-02-02T23:50:00Z"
+   },
+   {
+    "key": "member-128",
+    "name": "Kai Hall",
+    "email": "kai.hall@studio.example",
+    "created_at": "2026-05-25T07:05:00Z"
+   },
+   {
+    "key": "member-129",
+    "name": "Aisha Byrne",
+    "email": "aisha.byrne@home.example",
+    "created_at": "2026-06-01T05:50:00Z"
+   },
+   {
+    "key": "member-130",
+    "name": "Arjun Haddad",
+    "email": "arjun.haddad@studio.example",
+    "created_at": "2026-11-09T00:35:00Z"
+   },
+   {
+    "key": "member-131",
+    "name": "Henry King",
+    "email": "henry.king@post.example",
+    "created_at": "2026-06-21T01:50:00Z"
+   },
+   {
+    "key": "member-132",
+    "name": "Evie Brown",
+    "email": "evie.brown@inbox.example",
+    "created_at": "2026-12-06T02:50:00Z"
+   },
+   {
+    "key": "member-133",
+    "name": "Ava Smith",
+    "email": "ava.smith@mail.example",
+    "created_at": "2026-03-14T12:20:00Z"
+   },
+   {
+    "key": "member-134",
+    "name": "Hana Stewart",
+    "email": "hana.stewart@post.example",
+    "created_at": "2026-08-25T10:50:00Z"
+   },
+   {
+    "key": "member-135",
+    "name": "Harper Moore",
+    "email": "harper.moore@home.example",
+    "created_at": "2026-11-04T03:50:00Z"
+   },
+   {
+    "key": "member-136",
+    "name": "Charlotte Shaw",
+    "email": "charlotte.shaw@studio.example",
+    "created_at": "2026-11-24T03:20:00Z"
+   },
+   {
+    "key": "member-137",
+    "name": "Jack Russo",
+    "email": "jack.russo@inbox.example",
+    "created_at": "2026-02-27T07:35:00Z"
+   },
+   {
+    "key": "member-138",
+    "name": "Minh King",
+    "email": "minh.king@post.example",
+    "created_at": "2026-06-16T03:20:00Z"
+   },
+   {
+    "key": "member-139",
+    "name": "Kai Fraser",
+    "email": "kai.fraser@home.example",
+    "created_at": "2026-02-07T09:50:00Z"
+   },
+   {
+    "key": "member-140",
+    "name": "Ella Williams",
+    "email": "ella.williams@mail.example",
+    "created_at": "2026-01-26T09:35:00Z"
+   },
+   {
+    "key": "member-141",
+    "name": "Henry Kennedy",
+    "email": "henry.kennedy@studio.example",
+    "created_at": "2026-03-11T05:35:00Z"
+   },
+   {
+    "key": "member-142",
+    "name": "Daniel Patel",
+    "email": "daniel.patel@mail.example",
+    "created_at": "2026-09-15T05:20:00Z"
+   },
+   {
+    "key": "member-143",
+    "name": "Mei Nguyen",
+    "email": "mei.nguyen@studio.example",
+    "created_at": "2026-11-09T06:35:00Z"
+   },
+   {
+    "key": "member-145",
+    "name": "Ava Park",
+    "email": "ava.park@home.example",
+    "created_at": "2025-12-26T11:35:00Z"
+   },
+   {
+    "key": "member-147",
+    "name": "Max Moore",
+    "email": "max.moore@mail.example",
+    "created_at": "2026-04-03T03:20:00Z"
+   },
+   {
+    "key": "member-148",
+    "name": "Callum Ryan",
+    "email": "callum.ryan@studio.example",
+    "created_at": "2026-01-20T03:20:00Z"
+   },
+   {
+    "key": "member-149",
+    "name": "Isla Li",
+    "email": "isla.li@home.example",
+    "created_at": "2026-04-28T02:35:00Z"
+   },
+   {
+    "key": "member-150",
+    "name": "Ethan Shaw",
+    "email": "ethan.shaw@home.example",
+    "created_at": "2026-10-23T06:20:00Z"
+   },
+   {
+    "key": "member-151",
+    "name": "Henry Rossi",
+    "email": "henry.rossi@studio.example",
+    "created_at": "2026-10-29T08:50:00Z"
+   },
+   {
+    "key": "member-152",
+    "name": "Ben Anderson",
+    "email": "ben.anderson@studio.example",
+    "created_at": "2026-07-05T00:20:00Z"
+   },
+   {
+    "key": "member-153",
+    "name": "Lily Clarke",
+    "email": "lily.clarke@mail.example",
+    "created_at": "2026-06-25T12:50:00Z"
+   },
+   {
+    "key": "member-154",
+    "name": "Isaac Stewart",
+    "email": "isaac.stewart@home.example",
+    "created_at": "2026-07-31T06:35:00Z"
+   },
+   {
+    "key": "member-155",
+    "name": "Leila Murphy",
+    "email": "leila.murphy@home.example",
+    "created_at": "2026-03-04T06:35:00Z"
+   },
+   {
+    "key": "member-156",
+    "name": "James Murphy",
+    "email": "james.murphy@studio.example",
+    "created_at": "2026-11-16T09:50:00Z"
+   },
+   {
+    "key": "member-159",
+    "name": "Isaac Haddad",
+    "email": "isaac.haddad@studio.example",
+    "created_at": "2025-12-27T05:50:00Z"
+   },
+   {
+    "key": "member-160",
+    "name": "Hannah Harris",
+    "email": "hannah.harris@post.example",
+    "created_at": "2026-11-21T06:50:00Z"
+   },
+   {
+    "key": "member-161",
+    "name": "Callum Shaw",
+    "email": "callum.shaw@post.example",
+    "created_at": "2026-08-28T08:50:00Z"
+   },
+   {
+    "key": "member-162",
+    "name": "Georgia Doyle",
+    "email": "georgia.doyle@post.example",
+    "created_at": "2026-05-23T23:50:00Z"
+   },
+   {
+    "key": "member-164",
+    "name": "Duc Kelly",
+    "email": "duc.kelly@inbox.example",
+    "created_at": "2026-08-13T04:20:00Z"
+   },
+   {
+    "key": "member-168",
+    "name": "Charlotte Johnson",
+    "email": "charlotte.johnson@inbox.example",
+    "created_at": "2026-10-24T08:50:00Z"
+   },
+   {
+    "key": "member-169",
+    "name": "Ananya Singh",
+    "email": "ananya.singh@post.example",
+    "created_at": "2026-02-17T09:50:00Z"
+   },
+   {
+    "key": "member-171",
+    "name": "Grace Young",
+    "email": "grace.young@home.example",
+    "created_at": "2026-09-17T23:35:00Z"
+   },
+   {
+    "key": "member-172",
+    "name": "Yuki Jones",
+    "email": "yuki.jones@post.example",
+    "created_at": "2026-01-31T07:05:00Z"
+   },
+   {
+    "key": "member-173",
+    "name": "Georgia Silva",
+    "email": "georgia.silva@mail.example",
+    "created_at": "2026-01-13T08:50:00Z"
+   },
+   {
+    "key": "member-175",
+    "name": "Olivia Edwards",
+    "email": "olivia.edwards@post.example",
+    "created_at": "2026-07-20T02:20:00Z"
+   },
+   {
+    "key": "member-176",
+    "name": "William Mitchell",
+    "email": "william.mitchell@studio.example",
+    "created_at": "2025-12-27T02:20:00Z"
+   },
+   {
+    "key": "member-177",
+    "name": "Max Hughes",
+    "email": "max.hughes@home.example",
+    "created_at": "2026-04-26T07:05:00Z"
+   },
+   {
+    "key": "member-178",
+    "name": "Amelia King",
+    "email": "amelia.king@home.example",
+    "created_at": "2026-12-03T04:05:00Z"
+   },
+   {
+    "key": "member-181",
+    "name": "Callum Martin",
+    "email": "callum.martin@post.example",
+    "created_at": "2026-09-07T12:50:00Z"
+   },
+   {
+    "key": "member-182",
+    "name": "Jasmine Patel",
+    "email": "jasmine.patel@studio.example",
+    "created_at": "2026-02-08T10:50:00Z"
+   },
+   {
+    "key": "member-183",
+    "name": "Leila Li",
+    "email": "leila.li@post.example",
+    "created_at": "2026-11-26T11:50:00Z"
+   },
+   {
+    "key": "member-184",
+    "name": "Ruby Russo",
+    "email": "ruby.russo@inbox.example",
+    "created_at": "2026-07-25T01:50:00Z"
+   },
+   {
+    "key": "member-186",
+    "name": "Mateo King",
+    "email": "mateo.king@inbox.example",
+    "created_at": "2025-12-26T10:05:00Z"
+   },
+   {
+    "key": "member-187",
+    "name": "Omar Li",
+    "email": "omar.li@inbox.example",
+    "created_at": "2026-02-12T01:35:00Z"
+   },
+   {
+    "key": "member-188",
+    "name": "Jasmine Wilson",
+    "email": "jasmine.wilson@inbox.example",
+    "created_at": "2026-01-25T11:20:00Z"
+   },
+   {
+    "key": "member-189",
+    "name": "Max Taylor",
+    "email": "max.taylor@inbox.example",
+    "created_at": "2026-03-12T09:20:00Z"
+   },
+   {
+    "key": "member-190",
+    "name": "Ananya Edwards",
+    "email": "ananya.edwards@post.example",
+    "created_at": "2026-04-28T02:20:00Z"
+   },
+   {
+    "key": "member-191",
+    "name": "Oliver Silva",
+    "email": "oliver.silva@studio.example",
+    "created_at": "2026-07-21T08:05:00Z"
+   },
+   {
+    "key": "member-194",
+    "name": "Mei Walker",
+    "email": "mei.walker@inbox.example",
+    "created_at": "2026-11-26T06:50:00Z"
+   },
+   {
+    "key": "member-195",
+    "name": "Charlotte Clarke",
+    "email": "charlotte.clarke@inbox.example",
+    "created_at": "2026-01-22T05:50:00Z"
+   },
+   {
+    "key": "member-196",
+    "name": "Ruby Taylor",
+    "email": "ruby.taylor@home.example",
+    "created_at": "2026-03-14T09:50:00Z"
+   },
+   {
+    "key": "member-197",
+    "name": "Max Jones",
+    "email": "max.jones@mail.example",
+    "created_at": "2026-04-23T08:35:00Z"
+   },
+   {
+    "key": "member-198",
+    "name": "Freya Young",
+    "email": "freya.young@post.example",
+    "created_at": "2026-09-23T12:20:00Z"
+   },
+   {
+    "key": "member-201",
+    "name": "Evie Wright",
+    "email": "evie.wright@studio.example",
+    "created_at": "2026-09-06T10:20:00Z"
+   },
+   {
+    "key": "member-202",
+    "name": "Grace Edwards",
+    "email": "grace.edwards@inbox.example",
+    "created_at": "2026-05-25T12:20:00Z"
+   },
+   {
+    "key": "member-203",
+    "name": "Olivia Jones",
+    "email": "olivia.jones@mail.example",
+    "created_at": "2026-01-11T07:05:00Z"
+   },
+   {
+    "key": "member-204",
+    "name": "Georgia Clarke",
+    "email": "georgia.clarke@inbox.example",
+    "created_at": "2026-06-22T08:35:00Z"
+   },
+   {
+    "key": "member-206",
+    "name": "Daniel Mitchell",
+    "email": "daniel.mitchell@mail.example",
+    "created_at": "2026-03-17T07:05:00Z"
+   },
+   {
+    "key": "member-207",
+    "name": "Ava Jones",
+    "email": "ava.jones@inbox.example",
+    "created_at": "2026-07-12T23:05:00Z"
+   },
+   {
+    "key": "member-209",
+    "name": "Chloe Green",
+    "email": "chloe.green@inbox.example",
+    "created_at": "2026-04-17T07:05:00Z"
+   },
+   {
+    "key": "member-211",
+    "name": "Olivia Jones",
+    "email": "olivia.jones@inbox.example",
+    "created_at": "2026-09-07T10:50:00Z"
+   },
+   {
+    "key": "member-212",
+    "name": "Lily Stewart",
+    "email": "lily.stewart@post.example",
+    "created_at": "2026-09-24T00:05:00Z"
+   },
+   {
+    "key": "member-213",
+    "name": "Maya Russo",
+    "email": "maya.russo@post.example",
+    "created_at": "2026-06-22T11:05:00Z"
+   },
+   {
+    "key": "member-214",
+    "name": "Henry Quinn",
+    "email": "henry.quinn@inbox.example",
+    "created_at": "2025-12-25T11:05:00Z"
+   },
+   {
+    "key": "member-215",
+    "name": "Jack Costa",
+    "email": "jack.costa@post.example",
+    "created_at": "2026-02-08T02:35:00Z"
+   },
+   {
+    "key": "member-217",
+    "name": "Lucas Sato",
+    "email": "lucas.sato@mail.example",
+    "created_at": "2026-01-09T12:05:00Z"
+   },
+   {
+    "key": "member-218",
+    "name": "Kai Chen",
+    "email": "kai.chen@home.example",
+    "created_at": "2026-03-10T05:05:00Z"
+   },
+   {
+    "key": "member-219",
+    "name": "Leila Anderson",
+    "email": "leila.anderson@inbox.example",
+    "created_at": "2026-05-27T12:20:00Z"
+   },
+   {
+    "key": "member-220",
+    "name": "Lucas Nguyen",
+    "email": "lucas.nguyen@inbox.example",
+    "created_at": "2026-10-19T03:20:00Z"
+   },
+   {
+    "key": "member-222",
+    "name": "Sophie Kelly",
+    "email": "sophie.kelly@post.example",
+    "created_at": "2026-10-14T12:20:00Z"
+   },
+   {
+    "key": "member-224",
+    "name": "Ella Russo",
+    "email": "ella.russo@home.example",
+    "created_at": "2026-06-05T00:20:00Z"
+   },
+   {
+    "key": "member-226",
+    "name": "Daniel Green",
+    "email": "daniel.green@home.example",
+    "created_at": "2026-06-06T00:20:00Z"
+   },
+   {
+    "key": "member-227",
+    "name": "Rohan Anderson",
+    "email": "rohan.anderson@studio.example",
+    "created_at": "2026-10-05T02:05:00Z"
+   },
+   {
+    "key": "member-228",
+    "name": "Mia Clarke",
+    "email": "mia.clarke@mail.example",
+    "created_at": "2026-01-10T11:35:00Z"
+   },
+   {
+    "key": "member-231",
+    "name": "Evie Thompson",
+    "email": "evie.thompson@post.example",
+    "created_at": "2026-11-20T09:20:00Z"
+   },
+   {
+    "key": "member-232",
+    "name": "Grace Thompson",
+    "email": "grace.thompson@inbox.example",
+    "created_at": "2026-02-25T01:50:00Z"
+   },
+   {
+    "key": "member-235",
+    "name": "Arjun Byrne",
+    "email": "arjun.byrne@post.example",
+    "created_at": "2026-05-31T07:35:00Z"
+   },
+   {
+    "key": "member-236",
+    "name": "Lily Costa",
+    "email": "lily.costa@home.example",
+    "created_at": "2026-08-18T12:35:00Z"
+   },
+   {
+    "key": "member-237",
+    "name": "Samuel Taylor",
+    "email": "samuel.taylor@studio.example",
+    "created_at": "2026-06-28T23:35:00Z"
+   },
+   {
+    "key": "member-238",
+    "name": "Priyanka Jones",
+    "email": "priyanka.jones@post.example",
+    "created_at": "2026-01-15T09:50:00Z"
+   },
+   {
+    "key": "member-239",
+    "name": "Nathan Davis",
+    "email": "nathan.davis@home.example",
+    "created_at": "2026-09-27T09:05:00Z"
+   },
+   {
+    "key": "member-240",
+    "name": "Aisha Russo",
+    "email": "aisha.russo@mail.example",
+    "created_at": "2026-11-12T12:35:00Z"
+   },
+   {
+    "key": "member-241",
+    "name": "Sophie Brown",
+    "email": "sophie.brown@home.example",
+    "created_at": "2026-03-18T08:35:00Z"
+   },
+   {
+    "key": "member-242",
+    "name": "Hana Quinn",
+    "email": "hana.quinn@studio.example",
+    "created_at": "2026-02-06T00:35:00Z"
+   },
+   {
+    "key": "member-243",
+    "name": "William Davis",
+    "email": "william.davis@studio.example",
+    "created_at": "2026-03-09T03:05:00Z"
+   },
+   {
+    "key": "member-245",
+    "name": "Duc Ryan",
+    "email": "duc.ryan@mail.example",
+    "created_at": "2026-09-29T02:20:00Z"
+   },
+   {
+    "key": "member-246",
+    "name": "Omar Silva",
+    "email": "omar.silva@inbox.example",
+    "created_at": "2026-07-17T03:05:00Z"
+   },
+   {
+    "key": "member-249",
+    "name": "Minh Taylor",
+    "email": "minh.taylor@inbox.example",
+    "created_at": "2026-01-15T06:50:00Z"
+   },
+   {
+    "key": "member-250",
+    "name": "Ava Martin",
+    "email": "ava.martin@studio.example",
+    "created_at": "2026-12-04T03:35:00Z"
+   },
+   {
+    "key": "member-252",
+    "name": "Sienna Campbell",
+    "email": "sienna.campbell@home.example",
+    "created_at": "2026-11-11T09:35:00Z"
+   },
+   {
+    "key": "member-253",
+    "name": "Kai Smith",
+    "email": "kai.smith@inbox.example",
+    "created_at": "2026-10-04T04:50:00Z"
+   },
+   {
+    "key": "member-254",
+    "name": "Tariq Khoury",
+    "email": "tariq.khoury@studio.example",
+    "created_at": "2026-06-04T04:20:00Z"
+   },
+   {
+    "key": "member-255",
+    "name": "Lucas Robinson",
+    "email": "lucas.robinson@studio.example",
+    "created_at": "2026-08-04T06:50:00Z"
+   },
+   {
+    "key": "member-256",
+    "name": "Ava Wilson",
+    "email": "ava.wilson@home.example",
+    "created_at": "2026-05-26T07:35:00Z"
+   },
+   {
+    "key": "member-257",
+    "name": "Amelia Johnson",
+    "email": "amelia.johnson@post.example",
+    "created_at": "2026-06-26T09:50:00Z"
+   },
+   {
+    "key": "member-258",
+    "name": "Freya Lee",
+    "email": "freya.lee@mail.example",
+    "created_at": "2026-02-24T09:35:00Z"
+   },
+   {
+    "key": "member-259",
+    "name": "Freya Davis",
+    "email": "freya.davis@home.example",
+    "created_at": "2026-03-23T12:50:00Z"
+   },
+   {
+    "key": "nadia",
+    "name": "Nadia Haddad",
+    "email": "nadia.h@post.example",
+    "created_at": "2026-07-24T02:00:00Z"
+   },
+   {
+    "key": "sarah",
+    "name": "Sarah Whitfield",
+    "email": "member@swanriveryoga.example",
+    "created_at": "2026-10-02T12:14:00Z"
+   }
+  ],
+  "groups": [
+   {
+    "key": "news",
+    "name": "Studio News",
+    "slug": "studio-news",
+    "access": "public",
+    "visibility": "visible",
+    "who_can_post": "hosts",
+    "description": "Timetable changes, workshops and news from Swan River Yoga.",
+    "about": "What's happening at the studio: new classes, timetable changes, workshops and closures.\nAnyone can read it; only the studio posts here. Join to hear about new posts by email.",
+    "rules": [
+     "Be kind",
+     "Questions about your booking go to hello@ rather than here"
+    ],
+    "products": [],
+    "created_at": "2026-05-30T01:00:00Z"
+   },
+   {
+    "key": "circle",
+    "name": "Members' Circle",
+    "slug": "members-circle",
+    "access": "paid",
+    "visibility": "visible",
+    "who_can_post": "members",
+    "description": "For members with an active class pack. Practice, questions and the odd headstand.",
+    "about": "A place for members to share how practice is going, ask the instructors questions and find\nsomeone to come to class with. You're in while your class pack or membership is active.",
+    "rules": [
+     "Be kind and assume good intent",
+     "No selling or promotions",
+     "Medical questions go to your doctor",
+     "not the group"
+    ],
+    "products": [
+     {
+      "key": "pack-intro",
+      "name": "Intro pack"
+     },
+     {
+      "key": "pack-five",
+      "name": "5-class pack"
+     },
+     {
+      "key": "pack-ten",
+      "name": "10-class pack"
+     },
+     {
+      "key": "pack-twenty",
+      "name": "20-class pack"
+     },
+     {
+      "key": "pack-unlimited",
+      "name": "Unlimited month"
+     }
+    ],
+    "created_at": "2026-06-09T01:00:00Z"
+   }
+  ],
+  "memberships": [
+   {
+    "group": "news",
+    "person": "alex",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "news",
+    "person": "priya",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "news",
+    "person": "mei",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "news",
+    "person": "tom",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "news",
+    "person": "lena",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "news",
+    "person": "member-257",
+    "role": "member",
+    "joined_at": "2026-06-28T09:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-190",
+    "role": "member",
+    "joined_at": "2026-04-30T02:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-093",
+    "role": "member",
+    "joined_at": "2026-02-03T09:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-044",
+    "role": "member",
+    "joined_at": "2026-08-14T04:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-049",
+    "role": "member",
+    "joined_at": "2026-11-13T23:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-056",
+    "role": "member",
+    "joined_at": "2026-07-05T02:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "daniel",
+    "role": "member",
+    "joined_at": "2026-07-11T02:00:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-010",
+    "role": "member",
+    "joined_at": "2026-11-05T12:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-191",
+    "role": "member",
+    "joined_at": "2026-07-23T08:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-178",
+    "role": "member",
+    "joined_at": "2026-12-05T04:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-132",
+    "role": "member",
+    "joined_at": "2026-12-08T02:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-008",
+    "role": "member",
+    "joined_at": "2026-01-26T02:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-173",
+    "role": "member",
+    "joined_at": "2026-01-15T08:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-177",
+    "role": "member",
+    "joined_at": "2026-04-28T07:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-020",
+    "role": "member",
+    "joined_at": "2026-09-24T06:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-006",
+    "role": "member",
+    "joined_at": "2026-08-15T01:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-100",
+    "role": "member",
+    "joined_at": "2026-01-06T11:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-120",
+    "role": "member",
+    "joined_at": "2026-02-09T06:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-051",
+    "role": "member",
+    "joined_at": "2026-07-31T03:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-057",
+    "role": "member",
+    "joined_at": "2026-07-29T05:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-136",
+    "role": "member",
+    "joined_at": "2026-11-26T03:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-007",
+    "role": "member",
+    "joined_at": "2026-07-26T03:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-171",
+    "role": "member",
+    "joined_at": "2026-09-19T23:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-194",
+    "role": "member",
+    "joined_at": "2026-11-28T06:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-055",
+    "role": "member",
+    "joined_at": "2026-06-27T08:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-141",
+    "role": "member",
+    "joined_at": "2026-03-13T05:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-058",
+    "role": "member",
+    "joined_at": "2026-06-10T11:50:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-188",
+    "role": "member",
+    "joined_at": "2026-01-27T11:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-102",
+    "role": "member",
+    "joined_at": "2026-02-03T00:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-214",
+    "role": "member",
+    "joined_at": "2025-12-27T11:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-186",
+    "role": "member",
+    "joined_at": "2025-12-28T10:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-002",
+    "role": "member",
+    "joined_at": "2026-06-18T07:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-053",
+    "role": "member",
+    "joined_at": "2026-07-31T06:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-036",
+    "role": "member",
+    "joined_at": "2026-08-02T06:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-104",
+    "role": "member",
+    "joined_at": "2026-04-25T04:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-054",
+    "role": "member",
+    "joined_at": "2026-08-03T04:05:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-164",
+    "role": "member",
+    "joined_at": "2026-08-15T04:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-009",
+    "role": "member",
+    "joined_at": "2026-02-13T00:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-219",
+    "role": "member",
+    "joined_at": "2026-05-29T12:20:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "member-073",
+    "role": "member",
+    "joined_at": "2026-01-09T03:35:00Z",
+    "source": "join"
+   },
+   {
+    "group": "news",
+    "person": "sarah",
+    "role": "member",
+    "joined_at": "2026-10-03T01:00:00Z",
+    "source": "join"
+   },
+   {
+    "group": "circle",
+    "person": "alex",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "circle",
+    "person": "priya",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "circle",
+    "person": "mei",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "circle",
+    "person": "tom",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "circle",
+    "person": "lena",
+    "role": "host",
+    "joined_at": "2026-06-09T01:00:00Z",
+    "source": "manual"
+   },
+   {
+    "group": "circle",
+    "person": "sarah",
+    "role": "member",
+    "joined_at": "2026-11-16T11:30:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "daniel",
+    "role": "member",
+    "joined_at": "2026-12-06T10:45:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "liam",
+    "role": "member",
+    "joined_at": "2026-11-11T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-000",
+    "role": "member",
+    "joined_at": "2026-12-14T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-002",
+    "role": "member",
+    "joined_at": "2026-08-30T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-004",
+    "role": "member",
+    "joined_at": "2026-11-15T14:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-006",
+    "role": "member",
+    "joined_at": "2026-12-16T16:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-007",
+    "role": "member",
+    "joined_at": "2026-12-20T08:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-008",
+    "role": "member",
+    "joined_at": "2026-10-19T10:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-009",
+    "role": "member",
+    "joined_at": "2026-12-12T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-010",
+    "role": "member",
+    "joined_at": "2026-11-14T09:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-011",
+    "role": "member",
+    "joined_at": "2026-12-19T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-012",
+    "role": "member",
+    "joined_at": "2026-11-17T23:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-015",
+    "role": "member",
+    "joined_at": "2026-09-08T11:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-016",
+    "role": "member",
+    "joined_at": "2026-11-08T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-018",
+    "role": "member",
+    "joined_at": "2026-12-15T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-019",
+    "role": "member",
+    "joined_at": "2026-11-15T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-020",
+    "role": "member",
+    "joined_at": "2026-12-29T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-021",
+    "role": "member",
+    "joined_at": "2026-12-27T18:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-022",
+    "role": "member",
+    "joined_at": "2026-09-29T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-024",
+    "role": "member",
+    "joined_at": "2026-11-10T21:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-025",
+    "role": "member",
+    "joined_at": "2026-10-20T14:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-029",
+    "role": "member",
+    "joined_at": "2026-09-05T13:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-030",
+    "role": "member",
+    "joined_at": "2026-12-16T08:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-031",
+    "role": "member",
+    "joined_at": "2026-12-17T07:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-033",
+    "role": "member",
+    "joined_at": "2027-01-02T12:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-034",
+    "role": "member",
+    "joined_at": "2026-09-05T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-036",
+    "role": "member",
+    "joined_at": "2026-12-20T15:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-037",
+    "role": "member",
+    "joined_at": "2026-12-22T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-038",
+    "role": "member",
+    "joined_at": "2026-12-21T13:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-039",
+    "role": "member",
+    "joined_at": "2026-12-21T08:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-040",
+    "role": "member",
+    "joined_at": "2026-11-17T23:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-042",
+    "role": "member",
+    "joined_at": "2026-10-07T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-044",
+    "role": "member",
+    "joined_at": "2026-09-28T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-045",
+    "role": "member",
+    "joined_at": "2026-12-21T13:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-046",
+    "role": "member",
+    "joined_at": "2026-12-15T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-047",
+    "role": "member",
+    "joined_at": "2026-12-16T12:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-048",
+    "role": "member",
+    "joined_at": "2026-11-02T18:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-049",
+    "role": "member",
+    "joined_at": "2026-12-06T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-050",
+    "role": "member",
+    "joined_at": "2026-12-05T05:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-051",
+    "role": "member",
+    "joined_at": "2026-11-09T03:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-052",
+    "role": "member",
+    "joined_at": "2026-12-05T12:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-053",
+    "role": "member",
+    "joined_at": "2026-10-27T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-054",
+    "role": "member",
+    "joined_at": "2026-08-30T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-055",
+    "role": "member",
+    "joined_at": "2026-12-28T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-056",
+    "role": "member",
+    "joined_at": "2026-10-11T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-057",
+    "role": "member",
+    "joined_at": "2026-08-18T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-058",
+    "role": "member",
+    "joined_at": "2026-07-01T13:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-059",
+    "role": "member",
+    "joined_at": "2026-11-17T09:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-060",
+    "role": "member",
+    "joined_at": "2026-12-09T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-062",
+    "role": "member",
+    "joined_at": "2026-10-04T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-063",
+    "role": "member",
+    "joined_at": "2026-11-24T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-064",
+    "role": "member",
+    "joined_at": "2026-11-29T08:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-065",
+    "role": "member",
+    "joined_at": "2026-11-02T21:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-067",
+    "role": "member",
+    "joined_at": "2026-11-30T16:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-068",
+    "role": "member",
+    "joined_at": "2027-01-02T06:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-069",
+    "role": "member",
+    "joined_at": "2026-11-18T12:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-070",
+    "role": "member",
+    "joined_at": "2026-11-18T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-071",
+    "role": "member",
+    "joined_at": "2026-12-13T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-072",
+    "role": "member",
+    "joined_at": "2026-12-06T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-073",
+    "role": "member",
+    "joined_at": "2026-12-22T13:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-074",
+    "role": "member",
+    "joined_at": "2026-12-13T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-075",
+    "role": "member",
+    "joined_at": "2026-12-04T13:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-077",
+    "role": "member",
+    "joined_at": "2026-12-12T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-080",
+    "role": "member",
+    "joined_at": "2026-11-10T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-081",
+    "role": "member",
+    "joined_at": "2026-12-04T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-083",
+    "role": "member",
+    "joined_at": "2026-10-27T12:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-085",
+    "role": "member",
+    "joined_at": "2026-11-15T08:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-086",
+    "role": "member",
+    "joined_at": "2026-12-12T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-087",
+    "role": "member",
+    "joined_at": "2026-10-01T16:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-088",
+    "role": "member",
+    "joined_at": "2026-10-16T00:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-090",
+    "role": "member",
+    "joined_at": "2027-01-01T22:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-092",
+    "role": "member",
+    "joined_at": "2026-12-14T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-093",
+    "role": "member",
+    "joined_at": "2026-12-15T15:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-094",
+    "role": "member",
+    "joined_at": "2026-12-12T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-095",
+    "role": "member",
+    "joined_at": "2026-11-30T18:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-096",
+    "role": "member",
+    "joined_at": "2026-11-26T14:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-097",
+    "role": "member",
+    "joined_at": "2026-12-14T17:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-099",
+    "role": "member",
+    "joined_at": "2026-12-19T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-100",
+    "role": "member",
+    "joined_at": "2026-12-07T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-102",
+    "role": "member",
+    "joined_at": "2026-12-12T03:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-103",
+    "role": "member",
+    "joined_at": "2026-11-08T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-104",
+    "role": "member",
+    "joined_at": "2026-11-24T18:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-105",
+    "role": "member",
+    "joined_at": "2027-01-09T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-106",
+    "role": "member",
+    "joined_at": "2026-12-22T16:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-107",
+    "role": "member",
+    "joined_at": "2026-12-16T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-108",
+    "role": "member",
+    "joined_at": "2026-11-10T09:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-111",
+    "role": "member",
+    "joined_at": "2026-10-18T06:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-112",
+    "role": "member",
+    "joined_at": "2026-12-19T13:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-115",
+    "role": "member",
+    "joined_at": "2026-12-31T23:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-116",
+    "role": "member",
+    "joined_at": "2026-12-14T20:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-118",
+    "role": "member",
+    "joined_at": "2026-11-29T16:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-120",
+    "role": "member",
+    "joined_at": "2026-12-20T14:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-123",
+    "role": "member",
+    "joined_at": "2026-07-31T04:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-124",
+    "role": "member",
+    "joined_at": "2026-10-24T06:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-125",
+    "role": "member",
+    "joined_at": "2026-12-17T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-127",
+    "role": "member",
+    "joined_at": "2026-12-14T15:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-128",
+    "role": "member",
+    "joined_at": "2026-11-14T00:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-129",
+    "role": "member",
+    "joined_at": "2026-12-15T16:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-130",
+    "role": "member",
+    "joined_at": "2026-12-08T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-131",
+    "role": "member",
+    "joined_at": "2026-07-15T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-132",
+    "role": "member",
+    "joined_at": "2026-12-16T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-133",
+    "role": "member",
+    "joined_at": "2026-10-30T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-134",
+    "role": "member",
+    "joined_at": "2026-11-23T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-135",
+    "role": "member",
+    "joined_at": "2026-11-30T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-136",
+    "role": "member",
+    "joined_at": "2026-12-05T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-137",
+    "role": "member",
+    "joined_at": "2026-12-06T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-138",
+    "role": "member",
+    "joined_at": "2026-12-06T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-139",
+    "role": "member",
+    "joined_at": "2026-12-30T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-140",
+    "role": "member",
+    "joined_at": "2026-12-09T10:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-141",
+    "role": "member",
+    "joined_at": "2026-12-13T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-142",
+    "role": "member",
+    "joined_at": "2026-12-14T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-143",
+    "role": "member",
+    "joined_at": "2026-12-20T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-145",
+    "role": "member",
+    "joined_at": "2026-12-24T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-147",
+    "role": "member",
+    "joined_at": "2026-12-20T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-148",
+    "role": "member",
+    "joined_at": "2026-12-06T10:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-149",
+    "role": "member",
+    "joined_at": "2026-12-15T08:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-150",
+    "role": "member",
+    "joined_at": "2026-12-07T01:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-151",
+    "role": "member",
+    "joined_at": "2026-11-23T20:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-152",
+    "role": "member",
+    "joined_at": "2026-09-08T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-153",
+    "role": "member",
+    "joined_at": "2026-09-27T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-154",
+    "role": "member",
+    "joined_at": "2026-09-22T18:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-155",
+    "role": "member",
+    "joined_at": "2026-11-14T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-156",
+    "role": "member",
+    "joined_at": "2026-11-27T09:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-159",
+    "role": "member",
+    "joined_at": "2026-12-09T20:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-160",
+    "role": "member",
+    "joined_at": "2026-12-18T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-161",
+    "role": "member",
+    "joined_at": "2027-01-01T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-162",
+    "role": "member",
+    "joined_at": "2026-10-30T10:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-164",
+    "role": "member",
+    "joined_at": "2026-11-15T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-168",
+    "role": "member",
+    "joined_at": "2026-11-17T19:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-169",
+    "role": "member",
+    "joined_at": "2026-12-17T21:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-171",
+    "role": "member",
+    "joined_at": "2026-11-16T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-172",
+    "role": "member",
+    "joined_at": "2026-12-07T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-173",
+    "role": "member",
+    "joined_at": "2026-12-20T03:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-175",
+    "role": "member",
+    "joined_at": "2026-12-09T22:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-176",
+    "role": "member",
+    "joined_at": "2026-10-24T01:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-177",
+    "role": "member",
+    "joined_at": "2026-12-06T18:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-178",
+    "role": "member",
+    "joined_at": "2026-12-21T03:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-181",
+    "role": "member",
+    "joined_at": "2026-09-24T14:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-182",
+    "role": "member",
+    "joined_at": "2026-12-28T01:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-183",
+    "role": "member",
+    "joined_at": "2026-12-07T13:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-184",
+    "role": "member",
+    "joined_at": "2026-12-07T13:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-186",
+    "role": "member",
+    "joined_at": "2026-12-15T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-187",
+    "role": "member",
+    "joined_at": "2026-12-08T16:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-188",
+    "role": "member",
+    "joined_at": "2026-12-11T08:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-189",
+    "role": "member",
+    "joined_at": "2026-12-11T21:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-190",
+    "role": "member",
+    "joined_at": "2026-12-11T12:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-191",
+    "role": "member",
+    "joined_at": "2026-11-16T01:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-194",
+    "role": "member",
+    "joined_at": "2026-11-29T14:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-195",
+    "role": "member",
+    "joined_at": "2026-09-15T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-196",
+    "role": "member",
+    "joined_at": "2026-11-05T13:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-197",
+    "role": "member",
+    "joined_at": "2026-12-15T22:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-198",
+    "role": "member",
+    "joined_at": "2026-12-06T14:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-201",
+    "role": "member",
+    "joined_at": "2026-09-17T06:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-202",
+    "role": "member",
+    "joined_at": "2026-12-04T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-203",
+    "role": "member",
+    "joined_at": "2026-12-29T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-204",
+    "role": "member",
+    "joined_at": "2026-12-21T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-206",
+    "role": "member",
+    "joined_at": "2026-07-03T05:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-207",
+    "role": "member",
+    "joined_at": "2026-11-30T17:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-209",
+    "role": "member",
+    "joined_at": "2026-11-16T10:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-211",
+    "role": "member",
+    "joined_at": "2026-09-22T21:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-212",
+    "role": "member",
+    "joined_at": "2026-12-03T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-213",
+    "role": "member",
+    "joined_at": "2026-12-26T22:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-214",
+    "role": "member",
+    "joined_at": "2026-11-20T21:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-215",
+    "role": "member",
+    "joined_at": "2026-08-02T05:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-217",
+    "role": "member",
+    "joined_at": "2026-09-08T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-218",
+    "role": "member",
+    "joined_at": "2026-12-29T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-219",
+    "role": "member",
+    "joined_at": "2026-12-07T19:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-220",
+    "role": "member",
+    "joined_at": "2026-11-02T09:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-222",
+    "role": "member",
+    "joined_at": "2026-10-24T12:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-224",
+    "role": "member",
+    "joined_at": "2026-11-03T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-226",
+    "role": "member",
+    "joined_at": "2026-09-28T06:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-227",
+    "role": "member",
+    "joined_at": "2026-12-07T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-228",
+    "role": "member",
+    "joined_at": "2026-12-22T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-231",
+    "role": "member",
+    "joined_at": "2026-12-04T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-232",
+    "role": "member",
+    "joined_at": "2026-12-16T18:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-235",
+    "role": "member",
+    "joined_at": "2026-12-18T15:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-236",
+    "role": "member",
+    "joined_at": "2026-12-27T01:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-237",
+    "role": "member",
+    "joined_at": "2026-08-24T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-238",
+    "role": "member",
+    "joined_at": "2026-11-22T09:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-239",
+    "role": "member",
+    "joined_at": "2026-10-10T01:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-240",
+    "role": "member",
+    "joined_at": "2026-12-10T22:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-241",
+    "role": "member",
+    "joined_at": "2026-12-22T20:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-242",
+    "role": "member",
+    "joined_at": "2026-12-08T07:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-243",
+    "role": "member",
+    "joined_at": "2026-12-03T00:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-245",
+    "role": "member",
+    "joined_at": "2026-10-21T22:35:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-246",
+    "role": "member",
+    "joined_at": "2026-10-30T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-249",
+    "role": "member",
+    "joined_at": "2027-01-02T16:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-250",
+    "role": "member",
+    "joined_at": "2026-12-14T20:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-252",
+    "role": "member",
+    "joined_at": "2026-12-06T00:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-253",
+    "role": "member",
+    "joined_at": "2026-12-07T09:20:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-254",
+    "role": "member",
+    "joined_at": "2026-09-19T01:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-255",
+    "role": "member",
+    "joined_at": "2026-11-10T10:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-256",
+    "role": "member",
+    "joined_at": "2026-11-23T20:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-257",
+    "role": "member",
+    "joined_at": "2026-09-14T17:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-258",
+    "role": "member",
+    "joined_at": "2027-01-08T04:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-259",
+    "role": "member",
+    "joined_at": "2026-09-28T11:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "nadia",
+    "role": "member",
+    "joined_at": "2026-11-24T02:05:00Z",
+    "source": "members"
+   },
+   {
+    "group": "circle",
+    "person": "member-001",
+    "role": "member",
+    "joined_at": "2026-07-09T02:00:00Z",
+    "source": "members"
+   }
+  ],
+  "posts": [
+   {
+    "key": "n1",
+    "group": "news",
+    "author": "alex",
+    "body": "**New timetable from next month.** Yin moves to Thursday evenings, and there's a new 6:00 am Vinyasa on Fridays. The full timetable is on the website.",
+    "at": "2026-12-13T01:00:00Z",
+    "pinned": true
+   },
+   {
+    "key": "n2",
+    "group": "news",
+    "author": "priya",
+    "body": "We're closed for four days over the holidays. Packs don't count days we're closed, so nobody loses a class to them.",
+    "at": "2026-12-07T04:30:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n3",
+    "group": "news",
+    "author": "alex",
+    "body": "Inversions workshop next month: headstands and forearm stands, step by step, with the wall. Two hours, all levels welcome. Members, it's in the Members' Circle Events tab.",
+    "at": "2026-11-30T10:00:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n4",
+    "group": "news",
+    "author": "mei",
+    "body": "New in the Pose Library: a short guide to supported Child's Pose, with three ways to use a bolster.",
+    "at": "2026-11-22T02:15:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n5",
+    "group": "news",
+    "author": "priya",
+    "body": "The car park on Mill Street is being resurfaced this week. Park on the street or on the Kings Park side; we'll hold the door for anyone running late.",
+    "at": "2026-11-13T00:00:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n6",
+    "group": "news",
+    "author": "tom",
+    "body": "Workplace yoga is now running at three offices in the city. If your work might like a weekly session, ask your HR team to email us.",
+    "at": "2026-10-30T09:45:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n7",
+    "group": "news",
+    "author": "lena",
+    "body": "Pregnancy yoga has moved to Saturdays at 9:30 am, so partners can come to the last ten minutes of breathing practice.",
+    "at": "2026-10-16T03:00:00Z",
+    "pinned": false
+   },
+   {
+    "key": "n8",
+    "group": "news",
+    "author": "alex",
+    "body": "We now have a second room. Gentle Hatha and Restorative have moved into it, so there's room for twenty on Monday nights.",
+    "at": "2026-09-19T01:30:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c1",
+    "group": "circle",
+    "author": "priya",
+    "body": "Welcome to the Members' Circle! Say hello, ask questions about your practice, and tell us what you'd like more of. The instructors read everything.",
+    "at": "2026-11-06T00:00:00Z",
+    "pinned": true
+   },
+   {
+    "key": "c2",
+    "group": "circle",
+    "author": "sarah",
+    "body": "Did my first headstand today, against the wall in Tom's class! Three months ago I couldn't touch my toes.",
+    "at": "2026-11-16T11:40:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c3",
+    "group": "circle",
+    "author": "daniel",
+    "body": "Anyone want to car-pool to the 6:00 am Vinyasa from Cottesloe? I go Tuesdays and Thursdays.",
+    "at": "2026-11-24T23:10:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c4",
+    "group": "circle",
+    "author": "liam",
+    "body": "What's the best way to practise at home on the days I can't get to class? 20 minutes, no props.",
+    "at": "2026-12-02T12:05:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c5",
+    "group": "circle",
+    "author": "mei",
+    "body": "A small thing for anyone with tight hips: try Reclining Bound Angle with a block under each knee for five minutes before bed. Let us know how you sleep.",
+    "at": "2026-12-05T08:00:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c6",
+    "group": "circle",
+    "author": "member-000",
+    "body": "Thank you Priya for the gentle class on Monday. My back is so much happier this week.",
+    "at": "2026-12-10T04:20:00Z",
+    "pinned": false
+   },
+   {
+    "key": "c7",
+    "group": "circle",
+    "author": "member-001",
+    "body": "Does anyone have a spare yoga strap they'd sell? Mine snapped.",
+    "at": "2026-07-19T10:30:00Z",
+    "pinned": false
+   }
+  ],
+  "comments": [
+   {
+    "key": "k1",
+    "post": "c2",
+    "author": "member-002",
+    "body": "Amazing! I'm still working up to it.",
+    "at": "2026-11-16T12:02:00Z"
+   },
+   {
+    "key": "k2",
+    "post": "c2",
+    "author": "tom",
+    "body": "So proud of you Sarah. Next stop: away from the wall.",
+    "at": "2026-11-16T13:15:00Z"
+   },
+   {
+    "key": "k3",
+    "post": "c2",
+    "author": "sarah",
+    "body": "Not yet!! But one day.",
+    "at": "2026-11-16T23:30:00Z",
+    "parent": "k2"
+   },
+   {
+    "key": "k4",
+    "post": "c3",
+    "author": "member-004",
+    "body": "I'm in Mosman Park and go Thursdays. Happy to share petrol.",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "key": "k5",
+    "post": "c4",
+    "author": "alex",
+    "body": "Sun salutations A and B, five rounds each, then Child's Pose and a few minutes lying down. It's in Yoga Basics, page 4.",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "key": "k6",
+    "post": "c4",
+    "author": "liam",
+    "body": "Perfect, thanks Alex.",
+    "at": "2026-12-02T23:05:00Z",
+    "parent": "k5"
+   },
+   {
+    "key": "k7",
+    "post": "c5",
+    "author": "daniel",
+    "body": "Tried it last night. Slept right through.",
+    "at": "2026-12-05T22:50:00Z"
+   },
+   {
+    "key": "k8",
+    "post": "n3",
+    "author": "sarah",
+    "body": "Booked! Can't wait.",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "key": "k9",
+    "post": "c7",
+    "author": "member-006",
+    "body": "I've got one, I'll bring it on Saturday.",
+    "at": "2026-07-20T01:00:00Z"
+   }
+  ],
+  "likes": [
+   {
+    "target": "n1",
+    "person": "member-219",
+    "at": "2026-12-13T01:00:00Z"
+   },
+   {
+    "target": "n2",
+    "person": "member-049",
+    "at": "2026-12-07T04:30:00Z"
+   },
+   {
+    "target": "n2",
+    "person": "member-093",
+    "at": "2026-12-07T04:30:00Z"
+   },
+   {
+    "target": "n2",
+    "person": "alex",
+    "at": "2026-12-07T04:30:00Z"
+   },
+   {
+    "target": "n2",
+    "person": "member-164",
+    "at": "2026-12-07T04:30:00Z"
+   },
+   {
+    "target": "n3",
+    "person": "member-190",
+    "at": "2026-11-30T10:00:00Z"
+   },
+   {
+    "target": "n3",
+    "person": "member-191",
+    "at": "2026-11-30T10:00:00Z"
+   },
+   {
+    "target": "n3",
+    "person": "member-010",
+    "at": "2026-11-30T10:00:00Z"
+   },
+   {
+    "target": "n4",
+    "person": "member-020",
+    "at": "2026-11-22T02:15:00Z"
+   },
+   {
+    "target": "n4",
+    "person": "member-171",
+    "at": "2026-11-22T02:15:00Z"
+   },
+   {
+    "target": "n4",
+    "person": "member-191",
+    "at": "2026-11-22T02:15:00Z"
+   },
+   {
+    "target": "n4",
+    "person": "member-007",
+    "at": "2026-11-22T02:15:00Z"
+   },
+   {
+    "target": "n5",
+    "person": "member-058",
+    "at": "2026-11-13T00:00:00Z"
+   },
+   {
+    "target": "n5",
+    "person": "member-257",
+    "at": "2026-11-13T00:00:00Z"
+   },
+   {
+    "target": "n5",
+    "person": "member-219",
+    "at": "2026-11-13T00:00:00Z"
+   },
+   {
+    "target": "n5",
+    "person": "member-010",
+    "at": "2026-11-13T00:00:00Z"
+   },
+   {
+    "target": "n6",
+    "person": "member-057",
+    "at": "2026-10-30T09:45:00Z"
+   },
+   {
+    "target": "n6",
+    "person": "member-010",
+    "at": "2026-10-30T09:45:00Z"
+   },
+   {
+    "target": "n6",
+    "person": "member-191",
+    "at": "2026-10-30T09:45:00Z"
+   },
+   {
+    "target": "n7",
+    "person": "member-054",
+    "at": "2026-10-16T03:00:00Z"
+   },
+   {
+    "target": "n7",
+    "person": "member-188",
+    "at": "2026-10-16T03:00:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-055",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-006",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-102",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-214",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-186",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "n8",
+    "person": "member-036",
+    "at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "target": "c1",
+    "person": "member-072",
+    "at": "2026-11-06T00:00:00Z"
+   },
+   {
+    "target": "c1",
+    "person": "member-030",
+    "at": "2026-11-06T00:00:00Z"
+   },
+   {
+    "target": "c1",
+    "person": "member-153",
+    "at": "2026-11-06T00:00:00Z"
+   },
+   {
+    "target": "c1",
+    "person": "mei",
+    "at": "2026-11-06T00:00:00Z"
+   },
+   {
+    "target": "c2",
+    "person": "member-197",
+    "at": "2026-11-16T11:40:00Z"
+   },
+   {
+    "target": "c2",
+    "person": "member-093",
+    "at": "2026-11-16T11:40:00Z"
+   },
+   {
+    "target": "c2",
+    "person": "member-182",
+    "at": "2026-11-16T11:40:00Z"
+   },
+   {
+    "target": "c2",
+    "person": "member-112",
+    "at": "2026-11-16T11:40:00Z"
+   },
+   {
+    "target": "c2",
+    "person": "member-201",
+    "at": "2026-11-16T11:40:00Z"
+   },
+   {
+    "target": "c3",
+    "person": "member-128",
+    "at": "2026-11-24T23:10:00Z"
+   },
+   {
+    "target": "c3",
+    "person": "member-182",
+    "at": "2026-11-24T23:10:00Z"
+   },
+   {
+    "target": "c4",
+    "person": "member-232",
+    "at": "2026-12-02T12:05:00Z"
+   },
+   {
+    "target": "c5",
+    "person": "member-155",
+    "at": "2026-12-05T08:00:00Z"
+   },
+   {
+    "target": "c5",
+    "person": "member-206",
+    "at": "2026-12-05T08:00:00Z"
+   },
+   {
+    "target": "c5",
+    "person": "member-075",
+    "at": "2026-12-05T08:00:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-120",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-106",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-070",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-242",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-012",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c6",
+    "person": "member-024",
+    "at": "2026-12-10T04:20:00Z"
+   },
+   {
+    "target": "c7",
+    "person": "member-249",
+    "at": "2026-07-19T10:30:00Z"
+   },
+   {
+    "target": "c7",
+    "person": "alex",
+    "at": "2026-07-19T10:30:00Z"
+   },
+   {
+    "target": "k1",
+    "person": "member-195",
+    "at": "2026-11-16T12:02:00Z"
+   },
+   {
+    "target": "k2",
+    "person": "member-072",
+    "at": "2026-11-16T13:15:00Z"
+   },
+   {
+    "target": "k2",
+    "person": "member-152",
+    "at": "2026-11-16T13:15:00Z"
+   },
+   {
+    "target": "k3",
+    "person": "member-004",
+    "at": "2026-11-16T23:30:00Z"
+   },
+   {
+    "target": "k3",
+    "person": "member-040",
+    "at": "2026-11-16T23:30:00Z"
+   },
+   {
+    "target": "k4",
+    "person": "member-255",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "target": "k4",
+    "person": "member-050",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "target": "k4",
+    "person": "member-141",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "target": "k4",
+    "person": "member-120",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "target": "k4",
+    "person": "sarah",
+    "at": "2026-11-26T10:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "lena",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "member-197",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "member-257",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "member-045",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "member-228",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k5",
+    "person": "member-040",
+    "at": "2026-12-02T13:00:00Z"
+   },
+   {
+    "target": "k6",
+    "person": "member-257",
+    "at": "2026-12-02T23:05:00Z"
+   },
+   {
+    "target": "k6",
+    "person": "member-195",
+    "at": "2026-12-02T23:05:00Z"
+   },
+   {
+    "target": "k7",
+    "person": "member-139",
+    "at": "2026-12-05T22:50:00Z"
+   },
+   {
+    "target": "k7",
+    "person": "member-024",
+    "at": "2026-12-05T22:50:00Z"
+   },
+   {
+    "target": "k8",
+    "person": "member-188",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "target": "k8",
+    "person": "member-190",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "target": "k8",
+    "person": "member-009",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "target": "k8",
+    "person": "member-104",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "target": "k8",
+    "person": "member-177",
+    "at": "2026-12-01T00:10:00Z"
+   },
+   {
+    "target": "k9",
+    "person": "daniel",
+    "at": "2026-07-20T01:00:00Z"
+   },
+   {
+    "target": "k9",
+    "person": "member-173",
+    "at": "2026-07-20T01:00:00Z"
+   },
+   {
+    "target": "k9",
+    "person": "member-206",
+    "at": "2026-07-20T01:00:00Z"
+   }
+  ],
+  "events": [
+   {
+    "key": "inversions",
+    "group": "circle",
+    "title": "Inversions workshop",
+    "description": "Headstands and forearm stands, step by step, with the wall. Two hours, all levels.",
+    "starts_at": "2027-01-11T05:00:00Z",
+    "ends_at": "2027-01-11T07:00:00Z",
+    "location": "Studio 1, Swan River Yoga",
+    "going": [
+     "sarah",
+     "daniel",
+     "member-002"
+    ],
+    "created_at": "2026-11-26T01:00:00Z"
+   },
+   {
+    "key": "picnic",
+    "group": "circle",
+    "title": "End-of-year picnic",
+    "description": "Bring a plate and a mat. Gentle stretch at 5, food at 6.",
+    "starts_at": "2026-12-20T09:00:00Z",
+    "ends_at": "2026-12-20T11:30:00Z",
+    "location": "Kings Park, near the DNA Tower",
+    "going": [
+     "liam",
+     "member-000",
+     "member-004"
+    ],
+    "created_at": "2026-11-26T01:00:00Z"
+   }
+  ],
+  "deleted": [
+   "member-001"
+  ]
+ }
+}

@@ -63,7 +63,7 @@ def comment_view(ctx: Ctx, names: Names, row: sqlite3.Row, liked: set[str], host
         "held": row["status"] == "held",
         "likes": row["like_count"],
         "liked": row["id"] in liked,
-        "preview": json.loads(row["link_preview"]) if row["link_preview"] else None,
+        "preview": shown_preview(ctx, row["link_preview"]),
         "can_edit": mine,
         "can_delete": mine or host,
         "replies": [],
@@ -110,6 +110,18 @@ def comments_of(
     return top, total
 
 
+def shown_preview(ctx: Ctx, stored: str) -> dict[str, str] | None:
+    """A link preview, with its picture as kept here. Never an outside address: readers' browsers
+    don't ask the linked site for anything."""
+    if not stored:
+        return None
+    found: dict[str, str] = json.loads(stored)
+    found.pop("image", None)
+    if found.get("picture"):
+        found["image"] = f"{ctx.base}/m/{found['picture']}/small"
+    return found
+
+
 def post_view(
     ctx: Ctx, group: sqlite3.Row, names: Names, row: sqlite3.Row, liked: set[str], latest: int | None = 2
 ) -> dict[str, Any]:
@@ -121,8 +133,8 @@ def post_view(
         "SELECT * FROM media WHERE owner_type = 'post' AND owner_id = ? AND deleted_at IS NULL ORDER BY position",
         (row["id"],),
     ):
-        if m["position"] == 0:
-            continue  # a video's picture
+        if m["position"] <= 0:
+            continue  # a video's or link preview's picture
         if m["kind"] == "image":
             pictures.append(media.view(m, ctx.base))
         else:
@@ -156,7 +168,7 @@ def post_view(
         "held": row["status"] == "held",
         "pictures": pictures,
         "video": video,
-        "preview": json.loads(row["link_preview"]) if row["link_preview"] else None,
+        "preview": shown_preview(ctx, row["link_preview"]),
         "file": file,
         "lesson": json.loads(row["lesson_ref"]) if row["lesson_ref"] else None,
         "likes": row["like_count"],
