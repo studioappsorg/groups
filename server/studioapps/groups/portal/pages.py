@@ -114,7 +114,7 @@ def _composer_state(ctx: Ctx, group: sqlite3.Row) -> dict[str, Any]:
 def discover(ctx: C, q: str = "") -> Response:
     """Visible groups only, with search (design §6.7). Hidden groups appear only in Your groups."""
     rows = ctx.conn.execute(
-        "SELECT * FROM groups WHERE deleted_at IS NULL AND visibility = 'visible' ORDER BY name COLLATE NOCASE"
+        "SELECT * FROM groups WHERE deleted_at IS NULL AND suspended_at IS NULL AND visibility = 'visible' ORDER BY name COLLATE NOCASE"
     ).fetchall()
     words = q.strip().lower()
     cards = [

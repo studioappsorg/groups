@@ -52,6 +52,7 @@
         {% if moderator %}<a href="{{ base }}/{{ group.slug }}/queue"{% if tab == '/queue' %} aria-current="page"{% endif %}>Queue{% if waiting %}<span class="count">{{ waiting }}</span>{% endif %}</a>{% endif %}
       </nav>
     </section>
+    {% if group.suspended_at %}<p class="problem">This group is suspended: only your staff can see it. {{ group.suspended_why }}</p>{% endif %}
     {% if joined_notice %}
     <div class="good">You've joined {{ joined_notice }}. You'll hear about hosts' posts and replies to you. <a href="{{ base }}/{{ group.slug }}/about#notifications">Notification settings</a> ·
       <form method="post" action="{{ base }}/{{ group.slug }}/leave" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="seemore" style="padding:0">Leave</button></form></div>

@@ -147,7 +147,15 @@ def counts(conn: sqlite3.Connection, group_id: str) -> dict[str, int]:
     waiting = conn.execute(
         "SELECT COUNT(*) FROM memberships WHERE group_id = ? AND status = 'pending'", (group_id,)
     ).fetchone()[0]
-    return {"people": people, "waiting": waiting}
+    reports = conn.execute(
+        "SELECT COUNT(*) FROM reports WHERE group_id = ? AND status = 'open'", (group_id,)
+    ).fetchone()[0]
+    held = conn.execute(
+        "SELECT (SELECT COUNT(*) FROM posts WHERE group_id = ? AND status = 'held')"
+        " + (SELECT COUNT(*) FROM comments c JOIN posts p ON p.id = c.post_id WHERE p.group_id = ? AND c.status = 'held')",
+        (group_id, group_id),
+    ).fetchone()[0]
+    return {"people": people, "waiting": waiting + reports + held, "reports": reports}
 
 
 def describe(access: str, visibility: str) -> str:
@@ -272,6 +280,8 @@ def view(conn: sqlite3.Connection, row: sqlite3.Row, base: str = "") -> dict[str
         "products": products(conn, row["id"]),
         "bookings_types": json.loads(row["bookings_types"]),
         "in_words": describe(row["access"], row["visibility"]),
+        "suspended": bool(row["suspended_at"]),
+        "suspended_why": row["suspended_why"],
         "url": f"{base}/{row['slug']}" if base else "",
         "created_at": row["created_at"],
         "updated_at": row["updated_at"],

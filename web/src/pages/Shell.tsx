@@ -17,6 +17,7 @@ import { GroupPage, GroupsPage } from './Groups';
 import { SettingsPage } from './Settings';
 import { Users } from './Users';
 import { Help } from './Help';
+import { ReportsPage } from './Reports';
 import { Welcome } from './Welcome';
 import { useLoad } from '../ui';
 
@@ -25,6 +26,7 @@ type Params = Record<string, string>;
 /** Exact patterns, most specific first. */
 export const ROUTES: Array<[string, (p: Params) => JSX.Element]> = [
   ['/groups', () => <GroupsPage />],
+  ['/reports', () => <ReportsPage />],
   ['/settings', () => <SettingsPage />],
   ['/users', () => <Users />],
   ['/account', () => <Account />],

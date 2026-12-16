@@ -89,7 +89,7 @@ def rss(ctx: C, slug: str) -> Response:
 def sitemap(ctx: C) -> Response:
     urls = [f"{ctx.url}/"]
     for g in ctx.conn.execute(
-        "SELECT * FROM groups WHERE deleted_at IS NULL AND access = 'public' AND visibility = 'visible'"
+        "SELECT * FROM groups WHERE deleted_at IS NULL AND suspended_at IS NULL AND access = 'public' AND visibility = 'visible'"
     ).fetchall():
         urls.append(f"{ctx.url}/{g['slug']}")
         for p in ctx.conn.execute(

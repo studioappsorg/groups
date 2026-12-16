@@ -99,6 +99,8 @@ def why(viewer: Viewer, action: Action, group: sqlite3.Row) -> str:
 
     if group["deleted_at"]:
         return "missing: Not found"
+    if group["suspended_at"] and not viewer.staff:
+        return "missing: Not found"  # suspended (design §10): only the business's staff see it
     if action == "see":
         if group["visibility"] == "visible" or host or member:
             return ""

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- **Reports** in the staff app: everything reported across your groups, with the thread it's in.
+  Remove it or say it's fine; either way it's in the group's moderation log.
+- **Suspend a group** (its *Suspend* tab): it's Not found to everyone but your staff until you
+  bring it back. Nothing in it is deleted.
+- **Hosted:** *Tell Studio Apps too* on a report emails Studio Apps support (`GROUPS_SUPPORT_EMAIL`).
+  When the owner lets support in from StudioHub, what support removes or suspends is logged as
+  Studio Apps, and only support can bring back a group it suspended.
+
 ## 0.3.0
 
 - **Link a lesson** (behind StudioHub). In a course group, the composer has *Link a lesson*: choose

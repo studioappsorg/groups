@@ -107,10 +107,20 @@ export interface Group {
   who_can_post: 'members' | 'hosts'; who_can_comment: 'members' | 'nobody'; join_mode: 'open' | 'approval';
   hold_new_posts: boolean; hold_count: number; adult_only: boolean; default_notify: NotifyLevel; course_url: string;
   rules: string[]; products: Array<{ id: string; name: string }>; bookings_types: string[];
-  cover: string; in_words: string; url: string; people: number; waiting: number;
+  cover: string; in_words: string; url: string; people: number; waiting: number; reports: number;
+  suspended: boolean; suspended_why: string;
   created_at: string; updated_at: string;
 }
 
 export interface CommunitySettings { accent: string; logo_url: string; support_email: string; terms_url: string; newsletter: string; url: string }
 export interface MembersConnection { url: string; key_set: boolean; configured: boolean; hub: boolean }
 export interface HistoryItem { id: string; action: string; changes: Record<string, [unknown, unknown]>; user_name: string; at: string }
+
+export interface Report {
+  id: string; reason: string; note: string; escalated: boolean; status: 'open' | 'removed' | 'dismissed';
+  created_at: string; resolved_at: string | null; target_type: 'post' | 'comment'; target_id: string; reporter: string;
+  group: { id: string; name: string; suspended: boolean } | null;
+  item: { author: string; body: string; status: string } | null;
+  post: { author: string; body: string; status: string; url: string } | null;
+  thread: Array<{ id: string; author: string; body: string; status: string; at: string }>;
+}

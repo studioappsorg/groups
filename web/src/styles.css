@@ -851,3 +851,8 @@ details.card summary { cursor: pointer; }
 .welcome-steps li::before { content: counter(step); position: absolute; left: 1rem; top: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--ui-accent); color: #fff; font-weight: 700; }
 .welcome-steps li.is-done::before { content: "✓"; }
 .welcome-steps h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+
+/* Reports */
+.report blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--border, #ddd); background: var(--surface-2, #f7f7f7); border-radius: 4px; overflow-wrap: anywhere; }
+.report .actions { display: flex; gap: 8px; margin-top: 10px; }
+.report details { margin-top: 6px; }

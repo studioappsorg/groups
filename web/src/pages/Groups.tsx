@@ -110,12 +110,14 @@ function GroupTabs({ group, reload }: { group: Group; reload: () => void }) {
     <>
       <PageHeader title={group.name} intro={group.in_words}
                   actions={<a class="btn" href={group.url} target="_blank" rel="noopener">Open the group ↗</a>} />
+      {group.suspended && <Notice tone="error">Suspended: only your staff can see it. {group.suspended_why}</Notice>}
       {group.waiting > 0 && <Notice>{count(group.waiting, 'thing')} waiting for a host. <a href={`${group.url}/queue`} target="_blank" rel="noopener">Open the queue ↗</a></Notice>}
       <Tabs label={group.name} tabs={[
         ['settings', 'Who and how', () => <Basics group={group} onSaved={reload} />],
         ['about', 'About and rules', () => <About group={group} onSaved={reload} />],
         ['picture', 'Cover picture', () => <Cover group={group} onSaved={reload} />],
         ['history', 'History', () => <History group={group} />],
+        ['suspend', group.suspended ? 'Suspended' : 'Suspend', () => <Suspend group={group} onSaved={reload} />],
         ['delete', 'Delete', () => <Delete group={group} />],
       ]} />
     </>
@@ -291,6 +293,38 @@ function History({ group }: { group: Group }) {
           ))}</ul>
         ) : <p class="muted">No changes yet.</p>
       )}</Loading>
+    </section>
+  );
+}
+
+function Suspend({ group, onSaved }: { group: Group; onSaved: () => void }) {
+  const [why, setWhy] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const go = async () => {
+    try {
+      if (group.suspended) await api(`/groups/${group.id}/restore`, 'POST');
+      else await api(`/groups/${group.id}/suspend`, 'POST', { why });
+      changes.dispatchEvent(new Event('change'));
+      onSaved();
+    } catch (e) {
+      setError(describe(e));
+    }
+  };
+  return (
+    <section class="card form-card">
+      {error && <Notice tone="error">{error}</Notice>}
+      {group.suspended ? (
+        <>
+          <p>It's suspended: {group.suspended_why}. People in it see Not found until you bring it back. Nothing in it is deleted.</p>
+          <div><Button onClick={() => void go()}>Bring it back</Button></div>
+        </>
+      ) : (
+        <>
+          <p>Suspending a group hides it from everyone but your staff while you sort something out. Nothing in it is deleted.</p>
+          <TextArea label="Why" rows={2} value={why} onValue={setWhy} hint="In its moderation log, and shown to your staff." />
+          <div><Button variant="danger" disabled={!why.trim()} onClick={() => void go()}>Suspend it</Button></div>
+        </>
+      )}
     </section>
   );
 }

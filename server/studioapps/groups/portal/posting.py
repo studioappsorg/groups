@@ -15,7 +15,7 @@ from fastapi import Form, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from starlette.datastructures import UploadFile
 
-from .. import access, audit, community, events, media, membership, notify, posts
+from .. import access, audit, community, events, mailout, media, membership, notify, posts, support
 from ..db import now, transaction
 from ..errors import ProblemError
 from ..ids import new_id
@@ -280,7 +280,7 @@ def report_page(ctx: C, slug: str, kind: str, target_id: str) -> Response:
     else:
         _comment(ctx, group, target_id)
     return ctx.page("report.html", group=group, kind=kind, target_id=target_id, reasons=REASONS,
-                    hosted=bool(ctx.settings.hub and ctx.where.app_url))  # fmt: skip
+                    hosted=bool(support.support_email()))  # fmt: skip
 
 
 @routes.post("/{slug}/report/{kind}/{target_id}")
@@ -320,9 +320,17 @@ def report(
             events.emit(
                 ctx.conn, "post.reported",
                 {"person": events.person_ref(ctx.conn, person["id"]), "group": events.group_ref(ctx.conn, group["id"]),
-                 "report": {"id": report_id, "target": kind, "reason": reason, "link": ctx.url + link}},
+                 "report": {"id": report_id, "target": kind, "reason": reason, "link": ctx.url + link,
+                            "escalated": escalate == "yes"}},
                 f"/groups/{group['id']}/queue",
             )  # fmt: skip
+            if escalate == "yes" and support.support_email():
+                mailout.queue(
+                    ctx.conn, support.support_email(), f"Reported to Studio Apps: {ctx.business}, {group['name']}",
+                    f"Someone in {ctx.business}'s community reported a {kind} as {REASONS[reason].lower()} and asked"
+                    f" Studio Apps to look.\n\n{note.strip() or '(No note.)'}\n\nIt's in the account's Groups,"
+                    f" under Reports (Told Studio Apps). Its address: {ctx.url}{link}\n",
+                )  # fmt: skip
     return ctx.page(
         "message.html", title="Thanks for telling us",
         text="The group's hosts will look at it. You won't be named to the person you reported.",
