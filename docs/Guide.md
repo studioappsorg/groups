@@ -35,6 +35,10 @@ You do this in the community itself, as a host:
 - **People:** make someone a host or moderator (a teaching assistant, say), mute, remove or ban.
 - **Pin** a post from its ⋯ menu. **Events:** add a session, with an online link only members see.
 - **Settings > Moderation** here: words that send a post to the queue, in every group.
+- **Reports** (in this app): everything reported across all your groups, with the thread it's in.
+- **Suspend** (a group's *Suspend* tab): hides the group from everyone but your staff while you sort something out. Nothing is deleted; *Bring it back* undoes it.
+
+On the hosted service, someone reporting something serious can tick *Tell Studio Apps too*. Studio Apps support only looks if you let them in (StudioHub > People); anything they remove or suspend shows as Studio Apps in the group's moderation log.
 
 Removed posts are kept for 30 days in case it was a mistake, then deleted.
 

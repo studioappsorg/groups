@@ -18,6 +18,7 @@ from .api import (
     backups,
     groups,
     keys,
+    reports,
     settings,
     system,
     users,
@@ -37,6 +38,7 @@ FEATURES = [
     settings,
     backups,
     groups,
+    reports,
 ]
 
 

@@ -20,7 +20,7 @@ ANSWERS: list[dict[str, Any]] = [
 def answer(conn: sqlite3.Connection, where: Place, question: str, given: dict[str, Any], asker: str) -> dict[str, Any]:
     if question == "groups.list":
         rows = conn.execute(
-            "SELECT id, slug, name, access, visibility FROM groups WHERE deleted_at IS NULL ORDER BY name"
+            "SELECT id, slug, name, access, visibility FROM groups WHERE deleted_at IS NULL AND suspended_at IS NULL ORDER BY name"
         ).fetchall()
         return {"groups": [{**dict(r), "url": f"{where.public_base}/{r['slug']}"} for r in rows]}
     raise ProblemError(404, "no-question", f"Groups can't answer {question!r}", None)

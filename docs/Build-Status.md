@@ -2,7 +2,7 @@
 
 What's built and checked, step by step through [Groups-iterations.md](Groups-iterations.md), and where it differs from the plan. 0.1.0 was released for testing on 16 Dec 2026, with steps 0.1 to 0.11; the rest follow in later releases.
 
-*Last updated 16 Dec 2026 (0.3.0).*
+*Last updated 16 Dec 2026 (0.4.0).*
 
 ## How it's checked
 
@@ -26,7 +26,7 @@ What's built and checked, step by step through [Groups-iterations.md](Groups-ite
 | 0.9 Public reach & phone | ✅ Built | RSS, sitemap, titles, descriptions, canonical links and schema.org data on public posts, PWA manifest, phone layout (group switcher, four tabs, + button), three columns on a desktop |
 | 0.10 Members side | ✅ Built (0.3.0, Members 0.13.0) | Groups: `groups.list`, `/g/me/groups`, **Link a lesson** in course groups (Members' `lessons.find`). Members 0.13.0: group picker on a course, "Includes a private group" on the buy page, the group in the email, a one-time home card and Your groups, Discuss in the group on every lesson (with an optional per-lesson thread). **Not yet:** unread counts on Members' home page (waits for Members to move to the shared customer sign-in) |
 | 0.11 StudioHub contract 2 | ✅ Built | Manifest with `customer_paths: ["/g/"]`, staff and customers from the gateway, events, actions, answers, the hub's mail, signed `/_studio/` calls |
-| 0.12 Hosted & compliance | 🟡 Partly | Data download, account deletion (keep as Deleted account, or remove), 18+ groups enforced, terms page, "Tell Studio Apps too" on reports (kept, not yet acted on). **Not yet:** Studio Apps' support view and actions |
+| 0.12 Hosted & compliance | ✅ Built (0.4.0) | Data download, account deletion (keep as Deleted account, or remove), 18+ groups enforced, terms page. Staff **Reports** page (every group, with the thread; remove or dismiss), **suspend** a group (Not found to all but staff), *Tell Studio Apps too* emails `GROUPS_SUPPORT_EMAIL`; support, let in by the owner from StudioHub, acts as "Studio Apps" in the moderation log, and only support can bring back a group it suspended |
 | 1.0 Hardening & release | ⬜ Not yet | Limits are in for posts, comments, pictures and uploads. To do: groups per account, security review, demo data, catalog entry, first release |
 
 ## Different from the plan

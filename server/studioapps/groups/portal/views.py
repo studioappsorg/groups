@@ -225,7 +225,12 @@ def my_groups(ctx: Ctx) -> list[dict[str, Any]]:
     if ctx.person is None:
         return []
     rows = ctx.conn.execute("SELECT * FROM groups WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE").fetchall()
-    return [group_card(ctx, r) for r in rows if ctx.viewer.is_member(r["id"]) or ctx.viewer.is_host(r["id"])]
+    return [
+        group_card(ctx, r)
+        for r in rows
+        if (ctx.viewer.is_member(r["id"]) or ctx.viewer.is_host(r["id"]))
+        and (not r["suspended_at"] or ctx.viewer.staff)
+    ]
 
 
 def upcoming(ctx: Ctx, group: sqlite3.Row, limit: int = 3) -> list[dict[str, Any]]:

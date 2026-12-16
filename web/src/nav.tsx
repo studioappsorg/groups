@@ -25,6 +25,7 @@ export interface NavItem {
 /** Sections, in order. */
 export const NAV: NavItem[] = [
   { href: '/groups', label: 'Groups' },
+  { href: '/reports', label: 'Reports' },
   { href: '/settings', label: 'Settings', owners: true },
   { href: '/users', label: 'Users', alone: true },
 ];
