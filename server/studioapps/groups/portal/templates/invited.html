@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}You're invited · {{ group.name }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>You're invited to {{ group.name }}</h1>{% if group.description %}<p>{{ group.description }}</p>{% endif %}
+{% if person %}<form method="post" action="{{ base }}/invite/{{ token }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--wide">Join the group</button></form>
+{% else %}<p><a class="button button--wide" href="{{ ctx.sign_up_url('/invite/' ~ token) }}">Sign up to join</a></p><p class="quiet">Already have an account? <a href="{{ ctx.sign_in_url('/invite/' ~ token) }}">Sign in</a></p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import avatar %}
+{% block page_title %}Queue · {{ group.name }}{% endblock %}
+{% macro item_actions(kind, id, report=False) %}
+<form method="post" action="{{ base }}/{{ group.slug }}/queue/{{ kind }}/{{ id }}" class="buttons"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <button class="button button--small" name="action" value="approve">{{ 'Keep it' if report else 'Approve' }}</button>
+  <button class="button button--small button--plain" name="action" value="remove">Remove</button>
+  {% if report %}<button class="button button--small button--plain" name="action" value="dismiss">Dismiss</button>{% endif %}
+  <button class="button button--small button--plain" name="action" value="mute">Remove and mute 7 days</button>
+  <button class="button button--small button--bad" name="action" value="ban">Remove and ban</button>
+</form>
+{% endmacro %}
+{% block center %}
+<div class="card"><h2 style="margin-top:0">Join requests</h2>
+{% for r in requests %}<div class="queue-item" style="display:flex;gap:.7rem;align-items:center">{{ avatar(r, True) }}<span style="flex:1"><b>{{ r.name }}</b> <span class="quiet small">{{ r.ago }}</span></span>
+  <form method="post" action="{{ base }}/{{ group.slug }}/people/{{ r.id }}" class="buttons"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--small" name="action" value="approve">Approve</button><button class="button button--small button--plain" name="action" value="decline">Decline</button></form></div>
+{% else %}<p class="quiet">No one is waiting.</p>{% endfor %}</div>
+<div class="card"><h2 style="margin-top:0">Waiting for approval</h2>
+{% for i in held %}<div class="queue-item"><div style="display:flex;gap:.6rem">{{ avatar(i.author, True) }}<div><b>{{ i.author.name }}</b> <span class="quiet small">{{ i.kind }} · {{ i.ago }} · <a href="{{ base }}{{ i.path }}">Open</a></span>{{ i.html }}</div></div>{{ item_actions(i.kind, i.id) }}</div>
+{% else %}<p class="quiet">Nothing is waiting.</p>{% endfor %}</div>
+<div class="card"><h2 style="margin-top:0">Reports</h2>
+{% for r in reports %}<div class="queue-item"><p><b>{{ r.reason }}</b>{% if r.escalated %} · <span class="tag">Sent to Studio Apps</span>{% endif %} <span class="quiet small">{{ r.ago }}</span>{% if r.note %}<br><span class="quiet">“{{ r.note }}”</span>{% endif %}</p>
+  <div style="display:flex;gap:.6rem">{{ avatar(r.item.author, True) }}<div><b>{{ r.item.author.name }}</b> <span class="quiet small">{{ r.item.kind }} · <a href="{{ base }}{{ r.item.path }}">Open</a>{% if r.item.status == 'removed' %} · removed{% endif %}</span>{{ r.item.html }}</div></div>
+  {{ item_actions('report', r.id, True) }}</div>
+{% else %}<p class="quiet">No reports.</p>{% endfor %}</div>
+<div class="card"><h2 style="margin-top:0">What hosts have done</h2>
+{% if log %}<ul class="people">{% for a in log %}<li><span class="people__who"><b>{{ a.actor_name or 'Studio Apps' }}</b>{% if a.actor_kind == 'studioapps' %} <span class="tag">Studio Apps</span>{% endif %} {{ a.action }} a {{ a.target_type }} <span class="quiet small">{{ a.ago }}{% if a.detail and not a.detail.startswith('{') %} · {{ a.detail }}{% endif %}</span></span></li>{% endfor %}</ul>
+{% else %}<p class="quiet">Nothing yet.</p>{% endif %}</div>
+{% endblock %}

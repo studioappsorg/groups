@@ -1,0 +1,8 @@
+{% extends "group_frame.html" %}
+{% block page_title %}Files · {{ group.name }}{% endblock %}
+{% block center %}
+<div class="card"><h2 style="margin-top:0">Files</h2>
+{% if files %}<ul class="people">{% for f in files %}<li><span class="filetype">{{ f.filename.rsplit('.', 1)[-1][:4] }}</span><span class="people__who"><a href="{{ f.url }}">{{ f.filename }}</a><br><span class="quiet small">{{ f.day }} · {{ (f.size / 1024)|round|int }} KB · <a href="{{ base }}{{ f.post }}">See the post</a></span></span></li>{% endfor %}</ul>
+{% else %}<p class="quiet">Files shared in posts show here.</p>{% endif %}
+</div>
+{% endblock %}

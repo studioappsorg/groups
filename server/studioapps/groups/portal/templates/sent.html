@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Check your email · {{ business }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>Check your email</h1><p>If {{ email }} can sign in here, a link is on its way. It works once, for 30 minutes.</p><p class="quiet">Nothing there? Check spam, or <a href="{{ base }}/signup?next={{ next|urlencode }}">try again</a>.</p></div>
+{% endblock %}

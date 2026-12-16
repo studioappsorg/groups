@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Your account · {{ business }}{% endblock %}
+{% block main %}
+<h1>Your account</h1>
+{% if error %}<p class="problem" role="alert">{{ error }}</p>{% elif saved %}<p class="good" role="status">Saved.</p>{% endif %}
+<div class="card">
+  <h2 style="margin-top:0">You</h2>
+  <form method="post" action="{{ base }}/account/profile">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Your name, as others see it<input name="name" value="{{ person.name }}" maxlength="80" autocomplete="name"></label>
+    <p class="quiet">Signed in as {{ person.email }}</p>
+    <label>Digest of new posts<select name="digest"><option value="daily"{% if person.digest == 'daily' %} selected{% endif %}>Every day</option><option value="weekly"{% if person.digest == 'weekly' %} selected{% endif %}>Every week</option><option value="off"{% if person.digest == 'off' %} selected{% endif %}>Never</option></select></label>
+    <button class="button">Save</button>
+  </form>
+  <form method="post" action="{{ base }}/account/picture" enctype="multipart/form-data" style="margin-top:1rem">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><label>Your picture<input type="file" name="file" accept="image/*" required></label><button class="button button--plain button--small">Upload</button>
+  </form>
+</div>
+<div class="card" id="emails">
+  <h2 style="margin-top:0">Emails</h2>
+  <form method="post" action="{{ base }}/account/emails">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for kind, label, on in emails %}<label class="check"><input type="checkbox" name="on" value="{{ kind }}"{% if on %} checked{% endif %}> {{ label }}</label>{% endfor %}
+    <button class="button button--small">Save</button>
+  </form>
+  {% if groups %}<h3 style="margin-top:1.2rem">Each group</h3><ul class="people">{% for g in groups %}<li><span class="people__who"><a href="{{ base }}/{{ g.slug }}/about#notifications">{{ g.name }}</a></span><span class="quiet small">{{ {'all': 'All posts', 'highlights': 'Highlights', 'off': 'Off'}[levels.get(g.id, 'highlights')] }}</span></li>{% endfor %}</ul>{% endif %}
+</div>
+{% if own_signin %}
+<div class="card">
+  <h2 style="margin-top:0">Password</h2>
+  <p class="quiet">{{ 'You have a password.' if has_password else 'You sign in with a link by email. Set a password if you’d rather type one.' }}</p>
+  <form method="post" action="{{ base }}/account/password"><input type="hidden" name="csrf" value="{{ csrf }}"><label>New password<input type="password" name="new" minlength="10" autocomplete="new-password" required></label><button class="button button--small">{{ 'Change password' if has_password else 'Set a password' }}</button></form>
+</div>
+{% endif %}
+<div class="card">
+  <h2 style="margin-top:0">Your data</h2>
+  <p><a class="button button--plain button--small" href="{{ base }}/account/data">Download everything about me</a></p>
+  <details><summary>Delete my account</summary>
+    <form method="post" action="{{ base }}/account/delete" style="margin-top:.8rem">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <p>Your profile goes, and you leave every group. What happens to your posts and comments?</p>
+      <label class="check"><input type="radio" name="posts" value="anonymise" checked> Keep them, shown as “Deleted account”</label>
+      <label class="check"><input type="radio" name="posts" value="remove"> Remove them</label>
+      <label>Type DELETE to confirm<input name="confirm" autocomplete="off"></label>
+      <button class="button button--bad">Delete my account</button>
+    </form>
+  </details>
+</div>
+{% if ctx.hub_customers %}
+<form method="post" action="/_hub/customer/sign-out"><input type="hidden" name="next" value="{{ base }}/"><button class="button button--plain">Sign out</button></form>
+{% else %}
+<form method="post" action="{{ base }}/signout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button--plain">Sign out</button></form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Before you take part · {{ business }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>Before you take part</h1>
+{% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ base }}/welcome">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+  {% if adult %}<label class="check"><input type="checkbox" name="age" value="18" required> <span>I'm 18 or older</span></label>
+  {% else %}<label class="check"><input type="checkbox" name="age" value="16" required> <span>I'm 16 or older</span></label>{% endif %}
+  <label class="check"><input type="checkbox" name="terms" value="yes" required> <span>I agree to the <a href="{{ base }}/terms" target="_blank">terms and rules</a></span></label>
+  {% if look.newsletter %}<label class="check"><input type="checkbox" name="newsletter" value="yes"> <span>{{ look.newsletter }}</span></label>{% endif %}
+  <button class="button button--wide">Continue</button>
+</form></div>
+{% endblock %}

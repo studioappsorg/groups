@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "parts.html" import icon, avatar, access_tag, gthumb %}
+{% block title %}{% block page_title %}{{ group.name }}{% endblock %} · {{ business }}{% endblock %}
+{% block robots %}{{ 'index, follow' if group.access == 'public' and tab != '/queue' else 'noindex' }}{% endblock %}
+{% block head %}{% if group.access == 'public' %}<link rel="alternate" type="application/rss+xml" title="{{ group.name }}" href="{{ base }}/{{ group.slug }}/rss">
+<meta name="description" content="{{ group.description }}">{% endif %}{% endblock %}
+{% block brand %}
+<a class="brand brand--group" href="{{ base }}/">{% if look.logo_url %}<img src="{{ look.logo_url }}" alt="{{ business }}">{% else %}<span class="brand__mark" aria-hidden="true">{{ business[:1] }}</span><span>{{ business }}</span>{% endif %}</a>
+<details class="switcher menu"><summary aria-label="Switch group">{{ icon('menu') }} <span>{{ group.name }}</span></summary>
+  <div class="menu__list">{% for g in mine %}<a href="{{ base }}/{{ g.slug }}">{{ g.name }}</a>{% endfor %}<a href="{{ base }}/">All groups</a></div>
+</details>
+{% endblock %}
+{% block body %}
+<div class="frame">
+  <aside class="side" aria-label="Your groups">
+    <div class="panel">
+      <h2>{{ 'Your groups' if person else 'Groups' }}</h2>
+      {% if mine %}
+      <ul class="grouplist">{% for g in mine %}<li><a href="{{ base }}/{{ g.slug }}"{% if g.id == group.id %} aria-current="page"{% endif %}>{{ gthumb(g) }}<span>{{ g.name }}</span></a></li>{% endfor %}</ul>
+      {% else %}<p class="quiet">{{ 'Groups you join show here.' if person else 'Sign in to see your groups.' }}</p>{% endif %}
+      <p class="small"><a href="{{ base }}/">Find more groups</a></p>
+    </div>
+  </aside>
+  <main id="main" class="feedcol">
+    <section class="ghead">
+      <div class="ghead__cover">{% if card.cover_large %}<img src="{{ card.cover_large }}" alt="">{% endif %}</div>
+      <div class="ghead__body">
+        <div class="ghead__title">
+          <h1>{{ group.name }}</h1>
+          <div class="ghead__meta">{{ access_tag(group.access, group.visibility) }} · {{ card.people }} member{{ 's' if card.people != 1 }}</div>
+        </div>
+        <div class="ghead__actions">
+          {% if group.course_url %}<a class="button button--plain" href="{{ group.course_url }}">{{ icon('lesson') }} Open course</a>{% endif %}
+          {% if join.state == 'member' %}
+            {% if host or group.access == 'public' %}<a class="button button--plain" href="{{ base }}/{{ group.slug }}/invite">Invite</a>{% endif %}
+            {% if moderator %}<a class="button button--plain" href="{{ base }}/{{ group.slug }}/queue">{{ icon('shield') }} Queue{% if waiting %} ({{ waiting }}){% endif %}</a>{% endif %}
+          {% elif join.state == 'join' %}
+            <form method="post" action="{{ base }}/{{ group.slug }}/join" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">Join group</button></form>
+          {% elif join.state == 'request' %}
+            <form method="post" action="{{ base }}/{{ group.slug }}/request" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">Request to join</button></form>
+          {% elif join.state == 'pending' %}
+            <span class="button button--plain" aria-disabled="true">Request sent</span>
+          {% elif join.state == 'paid' %}
+            {% if join.url %}<a class="button" href="{{ join.url }}">Get access</a>{% endif %}
+          {% elif join.state == 'guest' %}
+            <a class="button" href="{{ ctx.sign_up_url() }}">{{ 'Get access' if join.paid else 'Join group' }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <nav class="tabs" aria-label="{{ group.name }}">
+        {% for label, path in tabs %}<a href="{{ base }}/{{ group.slug }}{{ path }}"{% if tab == path %} aria-current="page"{% endif %}{% if label == 'Files' %} class="tab-files"{% endif %}>{{ label }}</a>{% endfor %}
+        {% if moderator %}<a href="{{ base }}/{{ group.slug }}/queue"{% if tab == '/queue' %} aria-current="page"{% endif %}>Queue{% if waiting %}<span class="count">{{ waiting }}</span>{% endif %}</a>{% endif %}
+      </nav>
+    </section>
+    {% if joined_notice %}
+    <div class="good">You've joined {{ joined_notice }}. You'll hear about hosts' posts and replies to you. <a href="{{ base }}/{{ group.slug }}/about#notifications">Notification settings</a> ·
+      <form method="post" action="{{ base }}/{{ group.slug }}/leave" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="seemore" style="padding:0">Leave</button></form></div>
+    {% endif %}
+    {% block center %}{% endblock %}
+  </main>
+  <aside class="side side--right" aria-label="About this group">
+    <div class="panel"><h2>About</h2>{% if group.description %}<p>{{ group.description }}</p>{% endif %}<p class="quiet small">{{ card.in_words }}</p><p class="small"><a href="{{ base }}/{{ group.slug }}/about">More about the group</a></p></div>
+    {% if upcoming %}<div class="panel"><h2>Upcoming</h2><ul class="events">{% for e in upcoming %}<li><a href="{{ base }}/{{ group.slug }}/events#{{ e.id }}">{{ e.title }}</a><br><span class="quiet small">{{ e.when }}</span></li>{% endfor %}</ul></div>{% endif %}
+    {% if rules %}<div class="panel"><h2>Rules</h2><ol class="rules">{% for r in rules %}<li>{{ r }}</li>{% endfor %}</ol></div>{% endif %}
+  </aside>
+</div>
+{% if composer and composer.ok and tab == '' %}<a class="fab" href="#write" aria-label="Write a post">+</a>{% endif %}
+{% endblock %}

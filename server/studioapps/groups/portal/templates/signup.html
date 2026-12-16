@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign up · {{ business }}{% endblock %}
+{% block main %}
+<div class="narrow card">
+  <h1>Join {{ business }}'s community</h1>
+  <p class="quiet">We'll email you a link to finish. No password needed.</p>
+  {% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ base }}/signup">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label>Email<input type="email" name="email" value="{{ form.email or '' }}" autocomplete="email" required></label>
+    <label>Your name<input name="name" value="{{ form.name or '' }}" autocomplete="name" maxlength="80"></label>
+    <label class="check"><input type="checkbox" name="age" value="16"{% if form.age %} checked{% endif %} required> <span>I'm 16 or older</span></label>
+    <label class="check"><input type="checkbox" name="terms" value="yes"{% if form.terms %} checked{% endif %} required> <span>I agree to the <a href="{{ base }}/terms" target="_blank">terms and rules</a></span></label>
+    {% if look.newsletter %}<label class="check"><input type="checkbox" name="newsletter" value="yes"{% if form.newsletter %} checked{% endif %}> <span>{{ look.newsletter }}</span></label>{% endif %}
+    <button class="button button--wide">Email me a link</button>
+  </form>
+  <p class="quiet" style="margin-top:1rem">Already have an account? <a href="{{ base }}/signin?next={{ next|urlencode }}">Sign in</a></p>
+</div>
+{% endblock %}

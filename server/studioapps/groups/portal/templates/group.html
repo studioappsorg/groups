@@ -1,0 +1,37 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import icon, avatar, post_card %}
+{% block center %}
+{% if ctx.request.query_params.get('held') %}<p class="notice">Thanks! Your post is waiting for a host to approve it. Only you and the hosts can see it until then.</p>{% endif %}
+{% if upcoming %}{% set next = upcoming[0] %}
+<div class="banner">{{ icon('calendar') }}<div class="banner__text"><b>Next live session:</b> {{ next.title }}<br><span class="quiet small">{{ next.when }}</span></div><a class="button button--small button--plain" href="{{ base }}/{{ group.slug }}/events#{{ next.id }}">Details</a></div>
+{% endif %}
+{% if composer.ok %}
+<form class="composer" id="write" method="post" action="{{ base }}/{{ group.slug }}/posts" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="composer__row">{{ avatar({'initial': ctx.initial, 'avatar': (base ~ '/m/' ~ person.avatar_asset ~ '/small') if person.avatar_asset else '', 'gone': False}) }}
+    <label class="sr" for="compose">Write a post</label><textarea id="compose" name="body" maxlength="10000" placeholder="Write something to the group…"></textarea></div>
+  <div class="composer__extra" id="videobox" hidden><label>YouTube or Vimeo link<input name="video" type="url" inputmode="url" placeholder="https://youtu.be/…"></label></div>
+  <div class="composer__tools">
+    <label class="tool">{{ icon('photo') }} Photo<input type="file" name="photos" accept="image/*" multiple data-chosen="chosen-photos"></label>
+    <button type="button" class="tool" data-show="videobox">{{ icon('video') }} Video link</button>
+    <label class="tool">{{ icon('file') }} File<input type="file" name="file" data-chosen="chosen-file"></label>
+    <span class="chosen" id="chosen-photos"></span><span class="chosen" id="chosen-file"></span>
+    <button class="button composer__send">Post</button>
+  </div>
+</form>
+{% elif composer.code == 'sign-up' %}
+<div class="composer signup-prompt"><span>Join the conversation in {{ group.name }}.</span><a class="button" href="{{ ctx.sign_up_url() }}">Sign up to post</a></div>
+{% elif composer.code == 'confirm' %}
+<div class="composer signup-prompt"><span>{{ composer.words }}.</span><a class="button" href="{{ base }}/welcome?next=/{{ group.slug }}{{ '&adult=1' if group.adult_only }}">Confirm</a></div>
+{% elif composer.code in ('approval',) %}
+<div class="composer signup-prompt"><span>{{ composer.words }}.</span>{% if join.state == 'request' %}<form method="post" action="{{ base }}/{{ group.slug }}/request"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">Request to join</button></form>{% endif %}</div>
+{% elif composer.words and composer.code not in ('hosts-only',) %}
+<p class="quiet">{{ composer.words }}.</p>
+{% endif %}
+<div class="sort"><span>Sort:</span><a href="{{ base }}/{{ group.slug }}"{% if sort != 'active' %} aria-current="true"{% endif %}>Newest</a><a href="{{ base }}/{{ group.slug }}?sort=active"{% if sort == 'active' %} aria-current="true"{% endif %}>Most active</a></div>
+{% for p in posts %}{{ post_card(p, group, base, csrf, person) }}{% else %}
+<div class="empty"><h2>No posts yet</h2><p>{{ 'Be the first to say hello.' if composer.ok else 'Posts will show here.' }}</p></div>
+{% endfor %}
+{% if cursor %}<p class="loadmore"><a class="button button--plain" href="{{ base }}/{{ group.slug }}?before={{ cursor|urlencode }}{{ '&sort=active' if sort == 'active' }}">Older posts</a></p>{% endif %}
+<div class="about-on-narrow">{% if rules %}<div class="panel"><h2>Rules</h2><ol class="rules">{% for r in rules %}<li>{{ r }}</li>{% endfor %}</ol></div>{% endif %}</div>
+{% endblock %}

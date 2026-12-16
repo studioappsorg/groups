@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · {{ business }}{% endblock %}
+{% block main %}<div class="narrow card"><h1>{{ title }}</h1><p>{{ text }}</p>{% if back %}<p><a class="button button--plain" href="{{ base }}{{ back }}">Continue</a></p>{% endif %}</div>{% endblock %}

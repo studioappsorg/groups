@@ -1,0 +1,24 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import post_card, avatar %}
+{% block page_title %}{{ (post.body|striptags)[:60] or 'A post' }} · {{ group.name }}{% endblock %}
+{% block robots %}{{ 'index, follow' if public_page else 'noindex' }}{% endblock %}
+{% block head %}<link rel="canonical" href="{{ post.url }}">{% if public_page %}<meta name="description" content="{{ (post.body|striptags)[:155] }}">
+<meta property="og:title" content="{{ group.name }}"><meta property="og:description" content="{{ (post.body|striptags)[:200] }}"><meta property="og:url" content="{{ post.url }}">
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "DiscussionForumPosting", "headline": (post.body|striptags)[:110] or group.name, "text": (post.body|striptags)[:2000], "url": post.url, "datePublished": post.at, "author": {"@type": "Person", "name": post.author.name}, "interactionStatistic": {"@type": "InteractionCounter", "interactionType": "https://schema.org/CommentAction", "userInteractionCount": post.comment_count}}|tojson }}</script>{% endif %}{% endblock %}
+{% block center %}
+{% if ctx.request.query_params.get('held') %}<p class="notice">Thanks! Your comment is waiting for a host to approve it.</p>{% endif %}
+<p class="small"><a href="{{ base }}/{{ group.slug }}">← {{ group.name }}</a></p>
+{% call post_card(post, group, base, csrf, person, full=True, can_comment=commenting.ok) %}
+  {% if commenting.ok and not post.held %}
+  <form class="reply-form" id="write" method="post" action="{{ base }}/{{ group.slug }}/posts/{{ post.id }}/comments">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {{ avatar({'initial': ctx.initial, 'avatar': (base ~ '/m/' ~ person.avatar_asset ~ '/small') if person.avatar_asset else '', 'gone': False}, True) }}
+    <label class="sr" for="cmt">Write a comment</label><textarea id="cmt" name="body" required maxlength="4000" placeholder="Write a comment…"></textarea><button class="button button--small">Comment</button>
+  </form>
+  {% elif commenting.code == 'sign-up' %}
+  <p id="write" class="signup-prompt"><span class="quiet">Sign up to comment.</span><a class="button button--small" href="{{ ctx.sign_up_url() }}">Sign up</a></p>
+  {% elif commenting.code == 'confirm' %}
+  <p id="write"><a class="button button--small" href="{{ base }}/welcome?next={{ post.path|urlencode }}{{ '&adult=1' if group.adult_only }}">Confirm your age to comment</a></p>
+  {% elif commenting.words %}<p id="write" class="quiet">{{ commenting.words }}.</p>{% endif %}
+{% endcall %}
+{% endblock %}

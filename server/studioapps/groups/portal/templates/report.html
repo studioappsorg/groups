@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Report · {{ business }}{% endblock %}
+{% block main %}
+<div class="narrow card"><h1>Report this {{ kind }}</h1><p class="quiet">The group's hosts will see your report. The person won't be told who reported them.</p>
+<form method="post" action="{{ base }}/{{ group.slug }}/report/{{ kind }}/{{ target_id }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for key, label in reasons.items() %}<label class="check"><input type="radio" name="reason" value="{{ key }}" required> {{ label }}</label>{% endfor %}
+  <label>Anything else? <span class="quiet">(optional)</span><textarea name="note" maxlength="1000"></textarea></label>
+  {% if hosted %}<label class="check"><input type="checkbox" name="escalate" value="yes"> <span>This is serious (illegal, or someone is at risk): tell Studio Apps too</span></label>{% endif %}
+  <button class="button button--wide">Send report</button>
+</form></div>
+{% endblock %}

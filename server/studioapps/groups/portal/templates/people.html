@@ -1,0 +1,27 @@
+{% extends "group_frame.html" %}
+{% from "parts.html" import avatar %}
+{% block page_title %}People · {{ group.name }}{% endblock %}
+{% block center %}
+<div class="card">
+  <form action="{{ base }}/{{ group.slug }}/people" role="search"><label class="sr" for="pq">Find someone</label><input id="pq" name="q" value="{{ q }}" placeholder="Find someone in the group"></form>
+  <ul class="people">
+  {% for p in people %}
+    <li>{{ avatar(p) }}
+      <span class="people__who"><b>{{ p.name }}</b>{% if p.role == 'host' %}<span class="hostbadge">Host</span>{% elif p.role == 'moderator' %}<span class="hostbadge">Moderator</span>{% endif %}
+        <br><span class="quiet small">Joined {{ p.joined }}{% if p.source == 'post' %} · by posting{% elif p.source == 'members' %} · with a course{% elif p.source == 'invite' %} · invited{% endif %}{% if p.status == 'muted' %} · Muted{% endif %}</span></span>
+      {% if moderator and p.id and p.id != person.id %}
+      <details class="menu"><summary aria-label="Manage {{ p.name }}">⋯</summary><div class="menu__list">
+        <form method="post" action="{{ base }}/{{ group.slug }}/people/{{ p.id }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          {% if host %}{% if p.role != 'host' %}<button name="action" value="host">Make a host</button>{% endif %}{% if p.role != 'moderator' %}<button name="action" value="moderator">Make a moderator</button>{% endif %}{% if p.role != 'member' %}<button name="action" value="member">Make a member</button>{% endif %}{% endif %}
+          {% if p.status == 'muted' %}<button name="action" value="unmute">Unmute</button>{% else %}<button name="action" value="mute">Mute until unmuted</button>{% endif %}
+          <button name="action" value="remove">Remove from the group</button>
+          <button name="action" value="ban">Ban</button>
+        </form>
+      </div></details>
+      {% endif %}
+    </li>
+  {% else %}<li class="quiet">No one{{ ' by that name' if q }} yet.</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}
