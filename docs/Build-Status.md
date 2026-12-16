@@ -1,6 +1,6 @@
 # Groups: Build Status
 
-What's built and checked, step by step through [Groups-iterations.md](Groups-iterations.md), and where it differs from the plan. All of it goes into the first release, 0.1.0, which isn't released yet.
+What's built and checked, step by step through [Groups-iterations.md](Groups-iterations.md), and where it differs from the plan. 0.1.0 was released for testing on 16 Dec 2026, with steps 0.1 to 0.11; the rest follow in later releases.
 
 *Last updated 16 Dec 2026.*
 
@@ -42,7 +42,6 @@ What's built and checked, step by step through [Groups-iterations.md](Groups-ite
 
 | Repo | What | For |
 |---|---|---|
-| studio-checks | `groups` in `addresses.json` (name Groups, repo groups, image groups, install https://getstudioapps.com/groups, installer install/install.sh) | The **addresses** check in CI |
 | members | An `access.check` answer for `groups` (`{email, product}` → `{has_access}`) | Paid groups behind StudioHub |
 | members | Group picker, buy page line, welcome email link, member home card, Discuss in the group, lesson picker API | 0.10 |
 | bookings | Session list and change feed; RSVP endpoint | 0.8 Bookings sessions |
