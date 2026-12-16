@@ -178,3 +178,8 @@ textarea { resize: vertical; min-height: 5rem; }
   .narrow { padding: 0 1rem; }
 }
 @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } }
+
+/* Anything hidden stays hidden, whatever display a class gives it (reply and edit boxes). */
+[hidden] { display: none !important; }
+.button { white-space: nowrap; } .button svg { width: 18px; height: 18px; flex: none; }
+.ghead__actions { flex-wrap: wrap; }

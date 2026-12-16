@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Reply and edit boxes under comments stay closed until you press Reply or Edit (they were all open).
+- The Queue button's shield icon is the right size, so the button no longer wraps.
+
 ## 1.0.0
 
 - **First full release.** Everything in the plan (0.1 to 1.0) is in. Groups is in StudioHub's
