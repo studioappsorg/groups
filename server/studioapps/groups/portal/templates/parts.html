@@ -120,7 +120,7 @@
   </div>
   {% endif %}
   {% if p.preview %}{{ preview_card(p.preview) }}{% endif %}
-  {% if p.lesson %}<a class="lessoncard" href="{{ p.lesson.url }}">{{ icon('lesson') }}<span><b>{{ p.lesson.title }}</b><br><span class="quiet">A lesson in the course</span></span></a>{% endif %}
+  {% if p.lesson %}<a class="lessoncard" href="{{ p.lesson.url }}">{{ icon('lesson') }}<span><b>{{ p.lesson.title }}</b><br><span class="quiet">{{ ('A lesson in ' ~ p.lesson.course) if p.lesson.course else 'A lesson in the course' }}</span></span></a>{% endif %}
   {% if p.file %}<a class="attachment" href="{{ p.file.url }}"><span class="filetype">{{ p.file.filename.rsplit('.', 1)[-1][:4] }}</span><span><b>{{ p.file.filename }}</b><br><span class="quiet">{{ (p.file.size / 1024)|round|int }} KB</span></span></a>{% endif %}
   <div class="counts"><span id="likes-{{ p.id }}">{% if p.likes %}{{ p.likes }} like{{ 's' if p.likes != 1 }}{% endif %}</span>{% if p.comment_count %}<a href="{{ base }}{{ p.path }}#comments">{{ p.comment_count }} comment{{ 's' if p.comment_count != 1 }}</a>{% endif %}</div>
   <div class="actions">

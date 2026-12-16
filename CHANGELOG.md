@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- **Link a lesson** (behind StudioHub). In a course group, the composer has *Link a lesson*: choose
+  one of the course's lessons from Members, and the post shows a card that opens it in the member
+  area. Members decides who may open it. Needs Members 0.13.0, which also tells members their
+  course has a group: on the buy page, in their email, on their home page and in every lesson.
+
 ## 0.2.0
 
 - **A group's classes from Bookings** (behind StudioHub). In a group's *Who and how*, tick the kinds

@@ -11,10 +11,12 @@
   <div class="composer__row">{{ avatar({'initial': ctx.initial, 'avatar': (base ~ '/m/' ~ person.avatar_asset ~ '/small') if person.avatar_asset else '', 'gone': False}) }}
     <label class="sr" for="compose">Write a post</label><textarea id="compose" name="body" maxlength="10000" placeholder="Write something to the group…"></textarea></div>
   <div class="composer__extra" id="videobox" hidden><label>YouTube or Vimeo link<input name="video" type="url" inputmode="url" placeholder="https://youtu.be/…"></label></div>
+  {% if lessons %}<div class="composer__extra" id="lessonbox" hidden><label>Link a lesson<select name="lesson"><option value="">No lesson</option>{% for l in lessons %}<option value="{{ l.id }}">{{ l.course }}: {{ l.title }}</option>{% endfor %}</select></label></div>{% endif %}
   <div class="composer__tools">
     <label class="tool">{{ icon('photo') }} Photo<input type="file" name="photos" accept="image/*" multiple data-chosen="chosen-photos"></label>
     <button type="button" class="tool" data-show="videobox">{{ icon('video') }} Video link</button>
     <label class="tool">{{ icon('file') }} File<input type="file" name="file" data-chosen="chosen-file"></label>
+    {% if lessons %}<button type="button" class="tool" data-show="lessonbox">{{ icon('lesson') }} Link a lesson</button>{% endif %}
     <span class="chosen" id="chosen-photos"></span><span class="chosen" id="chosen-file"></span>
     <button class="button composer__send">Post</button>
   </div>
