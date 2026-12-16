@@ -100,7 +100,7 @@ curl -sk --noproxy '*' --resolve groups.test:443:127.0.0.1 -H 'Content-Type: app
 ok "the first person sets it up"
 key_of() { groups create-api-key "$1" 2>/dev/null | tail -n 1; }
 works() { curl -sk --noproxy '*' --max-time 5 --resolve groups.test:443:127.0.0.1 -o /dev/null -w '%{http_code}' \
-  -H "Authorization: Bearer $1" https://groups.test/api/v1/products; }
+  -H "Authorization: Bearer $1" https://groups.test/api/v1/groups; }
 before=$(key_of before)
 [ "$(works "$before")" = 200 ] || bad "an API key made with the groups command doesn't work"
 ok "groups create-api-key makes a working key"
