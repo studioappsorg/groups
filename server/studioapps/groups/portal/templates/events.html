@@ -10,7 +10,7 @@
     <li class="event" id="{{ e.id }}">
       <div class="event__day"><b>{{ e.when.split(' ')[2].rstrip(',') }}</b><span>{{ e.when.split(' ')[1] }}</span></div>
       <div style="flex:1">
-        <h3>{{ e.title }}{% if e.cancelled %} <span class="tag">Cancelled</span>{% endif %}</h3>
+        <h3>{{ e.title }}{% if e.cancelled %} <span class="tag">Cancelled</span>{% elif e.source == 'bookings' %} <span class="tag">Class</span>{% endif %}</h3>
         <div class="quiet small">{{ e.when }}{% if e.location %} · {{ e.location }}{% endif %}{% if e.online %} · Online{% endif %}</div>
         {% if e.description %}<div class="small">{{ markdown(e.description) }}</div>{% endif %}
         {% if e.online_url %}<p class="small"><a href="{{ e.online_url }}" rel="noopener" target="_blank">Join online</a></p>{% elif e.online %}<p class="quiet small">The online link shows to members.</p>{% endif %}

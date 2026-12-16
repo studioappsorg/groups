@@ -7,6 +7,7 @@ visible. Course groups start Paid + Hidden.
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 from typing import Annotated, Any, Literal
@@ -67,6 +68,8 @@ class GroupIn(Strict):
     rules: Annotated[list[Annotated[str, Field(min_length=1, max_length=500)]], Field(max_length=MAX_RULES)] = []
     products: Annotated[list[ProductLink], Field(max_length=50)] = []
     """The Members products that open a Paid group (any one of them, paid or free)."""
+    bookings_types: Annotated[list[Annotated[str, Field(min_length=1, max_length=60)]], Field(max_length=20)] = []
+    """Bookings class types whose classes show in the group's Events (behind StudioHub)."""
 
     @model_validator(mode="after")
     def _sensible(self) -> GroupIn:
@@ -98,6 +101,9 @@ class GroupPatch(Strict):
         None
     )
     products: Annotated[list[ProductLink], Field(max_length=50)] | None = None
+    bookings_types: Annotated[list[Annotated[str, Field(min_length=1, max_length=60)]], Field(max_length=20)] | None = (
+        None
+    )
 
 
 COLUMNS = (
@@ -204,6 +210,9 @@ def create(conn: sqlite3.Connection, body: GroupIn) -> sqlite3.Row:
     )
     _put_rules(conn, group_id, body.rules)
     _put_products(conn, group_id, body.products)
+    conn.execute(
+        "UPDATE groups SET bookings_types = ? WHERE id = ?", (json.dumps(sorted(set(body.bookings_types))), group_id)
+    )
     return get(conn, group_id)
 
 
@@ -217,6 +226,7 @@ def update(conn: sqlite3.Connection, row: sqlite3.Row, patch: GroupPatch) -> tup
             **merged,
             rules=sent.get("rules", rules(conn, row["id"])),
             products=sent.get("products", products(conn, row["id"])),
+            bookings_types=sent.get("bookings_types", json.loads(row["bookings_types"])),
         )
     except ValidationError as exc:
         wrong = "; ".join(str(e["msg"]).removeprefix("Value error, ") for e in exc.errors()[:3])
@@ -242,6 +252,12 @@ def update(conn: sqlite3.Connection, row: sqlite3.Row, patch: GroupPatch) -> tup
         if [p["id"] for p in before_products] != [p["id"] for p in wanted]:
             changes["products"] = [before_products, wanted]
         _put_products(conn, row["id"], checked.products)
+    if "bookings_types" in sent:
+        wanted_types = sorted(set(checked.bookings_types))
+        before_types = json.loads(row["bookings_types"])
+        if wanted_types != before_types:
+            changes["bookings_types"] = [before_types, wanted_types]
+            conn.execute("UPDATE groups SET bookings_types = ? WHERE id = ?", (json.dumps(wanted_types), row["id"]))
     return get(conn, row["id"]), changes
 
 
@@ -254,6 +270,7 @@ def view(conn: sqlite3.Connection, row: sqlite3.Row, base: str = "") -> dict[str
         "cover": f"{base}/m/{row['cover_asset']}/large" if row["cover_asset"] else "",
         "rules": rules(conn, row["id"]),
         "products": products(conn, row["id"]),
+        "bookings_types": json.loads(row["bookings_types"]),
         "in_words": describe(row["access"], row["visibility"]),
         "url": f"{base}/{row['slug']}" if base else "",
         "created_at": row["created_at"],

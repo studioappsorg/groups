@@ -146,7 +146,10 @@ function Basics({ group, onSaved }: { group: Group; onSaved: () => void }) {
     name: v.name, slug: v.slug, access: v.access, visibility: v.visibility, who_can_post: v.who_can_post,
     who_can_comment: v.who_can_comment, join_mode: v.join_mode, hold_new_posts: v.hold_new_posts, hold_count: v.hold_count,
     adult_only: v.adult_only, default_notify: v.default_notify, course_url: v.course_url, products: v.products,
+    ...(hub ? { bookings_types: v.bookings_types } : {}),
   }));
+  const [classTypes] = useLoad(() => (hub ? api<{ data: Array<{ id: string; title: string }> }>('/groups/bookings-types') : Promise.resolve({ data: [] })));
+  const toggleType = (id: string, on: boolean) => set({ bookings_types: on ? [...v.bookings_types, id] : v.bookings_types.filter((t) => t !== id) });
   const addProduct = () => {
     if (!productId.trim()) return;
     set({ products: [...v.products.filter((p) => p.id !== productId.trim()), { id: productId.trim(), name: productName.trim() }] });
@@ -210,6 +213,15 @@ function Basics({ group, onSaved }: { group: Group; onSaved: () => void }) {
                 hint="Recommended for public groups. Hosts approve them in the group's Queue." />
       {v.hold_new_posts && <Select label="How many" value={String(v.hold_count)} onValue={(x) => set({ hold_count: Number(x) })}
                                    options={[1, 2, 3, 5].map((n): [string, string] => [String(n), `Their first ${n === 1 ? 'post or comment' : `${n} posts or comments`}`])} />}
+      {hub && classTypes.state === 'ready' && classTypes.data.data.length > 0 && (
+        <section class="subcard">
+          <h3>Classes from Bookings</h3>
+          <p class="muted small">Classes of these kinds show in the group's Events, with reminders. People still book them as usual.</p>
+          {classTypes.data.data.map((t) => (
+            <Checkbox key={t.id} label={t.title} checked={v.bookings_types.includes(t.id)} onChecked={(on) => toggleType(t.id, on)} />
+          ))}
+        </section>
+      )}
       <Checkbox label="18+ only" checked={v.adult_only} onChecked={(adult_only) => set({ adult_only })} hint="People confirm they're 18 or over before taking part." />
       <div><Button type="submit" variant="primary" busy={busy}>Save</Button></div>
     </form>

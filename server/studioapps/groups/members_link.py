@@ -21,7 +21,6 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
-import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Annotated, Any
@@ -93,24 +92,14 @@ def has_access(conn: sqlite3.Connection, settings: Settings, where: Place, email
 
 
 def _through_hub(settings: Settings, where: Place, email: str, product_id: str) -> bool:
-    if not (settings.hub_url and settings.app_credential):
-        raise Unreachable("Not behind StudioHub")
-    account = tenancy.hub_name(settings, where.account_id)
-    request = urllib.request.Request(
-        f"{settings.hub_url}/_hub/api/apps/groups/accounts/{account}/ask/members/access.check",
-        data=json.dumps({"email": email, "product": product_id}).encode(),
-        method="POST",
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {settings.app_credential}"},
-    )
+    from .hubask import AskError, ask
+
     try:
-        with urllib.request.urlopen(request, timeout=8) as response:  # the hub's internal address
-            reply = json.loads(response.read() or b"{}")
-    except urllib.error.HTTPError as exc:
-        if exc.code in (404, 422):
+        reply = ask(settings, where, "members", "access.check", {"email": email, "product": product_id})
+    except AskError as exc:
+        if exc.status in (404, 422):
             return False  # no such member or product
-        raise Unreachable(f"Members said {exc.code}") from exc
-    except (OSError, ValueError) as exc:
-        raise Unreachable(str(exc)[:200]) from exc
+        raise Unreachable(str(exc)) from exc
     return bool(reply.get("has_access"))
 
 

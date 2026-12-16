@@ -30,7 +30,7 @@ A hidden group, and everything in it, answers Not found to anyone who can't open
 | `groups.remove_person` | `email`, `group` | `removed` |
 
 - **Answers:** `groups.list` (for Members): the account's groups with `id`, `slug`, `name`, `access`, `visibility` and `url`.
-- **Asks:** paid groups ask Members `access.check` `{email, product}` through the hub, expecting `{"has_access": true|false}`.
+- **Asks:** paid groups ask Members `access.check` `{email, product}` through the hub, expecting `{"has_access": true|false}`. A group's classes come from Bookings: `classes.types` (for its settings) and, every 15 minutes, `classes.upcoming` for six weeks, matched by each class's `type_id` (Bookings 0.30.0).
 
 ## Paid groups on an install of their own
 
