@@ -14,7 +14,7 @@ from studioapps import customers
 from .. import access, media, membership, notify
 from ..db import now, transaction
 from ..errors import ProblemError
-from . import COOKIE, C, Csrf, Ctx, routes
+from . import COOKIE, C, Csrf, Ctx, looks, routes
 from .views import my_groups
 
 EMAILS = [
@@ -39,7 +39,8 @@ def _page(ctx: Ctx, status: int = 200, **data: Any) -> Response:
         has_password = bool(found and found.has_password)
     return ctx.page(
         "account.html", status, emails=[(k, label, k not in off) for k, label in EMAILS], groups=my_groups(ctx),
-        levels=levels, has_password=has_password, own_signin=not ctx.settings.hub, **data,
+        levels=levels, has_password=has_password, own_signin=not ctx.settings.hub, looks=looks,
+        mine=looks.chosen(person["look"]), **data,
     )  # fmt: skip
 
 
@@ -78,6 +79,35 @@ async def picture(ctx: C, csrf: Annotated[str, Form()], file: Annotated[UploadFi
     return ctx.go("/account?saved=picture")
 
 
+@routes.post("/account/look")
+def look(
+    ctx: C,
+    csrf: Csrf,
+    look: Annotated[str, Form(max_length=80)] = "",
+    mode: Annotated[str, Form(max_length=20)] = "",
+    light: Annotated[str, Form(max_length=20)] = "",
+    dark: Annotated[str, Form(max_length=20)] = "",
+    accent: Annotated[str, Form(max_length=20)] = "",
+    custom: Annotated[str, Form(max_length=20)] = "",
+) -> Response:
+    """Their own look for Groups (and Members): packed by look.js, or as a plain form."""
+    person = ctx.change(csrf)
+    if not look:
+        chosen = custom.lstrip("#").lower() if accent == "custom" else accent
+        look = f"{mode}.{light}.{dark}.{chosen}.{looks.stamp()}"
+    if not looks.valid(look):
+        raise ProblemError(422, "look", "That look isn't one of the choices")
+    with transaction(ctx.conn):
+        ctx.conn.execute("UPDATE people SET look = ? WHERE id = ?", (look, person["id"]))
+    if ctx.request.headers.get("X-Requested-With") == "fetch":
+        return Response(status_code=204)
+    response = ctx.go("/account?saved=look")
+    response.set_cookie(
+        looks.COOKIE, look, max_age=31536000, path="/", samesite="lax", secure=ctx.request.url.scheme == "https"
+    )
+    return response
+
+
 @routes.post("/account/emails")
 def emails(ctx: C, csrf: Csrf, on: Annotated[list[str] | None, Form()] = None) -> Response:
     person = ctx.change(csrf)
@@ -110,7 +140,17 @@ def download(ctx: C) -> Response:
     data = {
         "profile": {
             k: person[k]
-            for k in ("email", "name", "timezone", "age_confirmed", "terms_at", "newsletter_at", "digest", "created_at")
+            for k in (
+                "email",
+                "name",
+                "timezone",
+                "look",
+                "age_confirmed",
+                "terms_at",
+                "newsletter_at",
+                "digest",
+                "created_at",
+            )
         },
         "groups": [
             dict(r)

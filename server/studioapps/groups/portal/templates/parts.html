@@ -141,3 +141,24 @@
   {% endif %}
 </article>
 {%- endmacro %}
+{% macro look_control(looks, mine, base, csrf) %}<form class="card look" method="post" action="{{ base }}/account/look" data-look-form>
+  <h2 style="margin-top:0">How it looks</h2>
+  <p class="quiet">Just for you, on this device and wherever you sign in.</p>
+  <fieldset class="look__row"><legend>Light or dark</legend>
+    <div class="look__choice">{% for id, name in looks.MODES %}<label><input type="radio" class="sr" name="mode" value="{{ id }}"{% if mine.mode == id %} checked{% endif %}>{{ name }}</label>{% endfor %}</div>
+  </fieldset>
+  {% for mode, label in (('light', 'Light background'), ('dark', 'Dark background')) %}
+  <fieldset class="look__row"><legend>{{ label }}</legend>
+    <div class="look__swatches">{% for id, name, bg, text in looks.BACKGROUNDS[mode] %}<label class="look__bg" style="background:{{ bg }};color:{{ text }}"><input type="radio" class="sr" name="{{ mode }}" value="{{ id }}"{% if mine[mode] == id %} checked{% endif %}>{{ name }}</label>{% endfor %}</div>
+  </fieldset>
+  {% endfor %}
+  <fieldset class="look__row"><legend>Colour <span class="quiet" data-look-accent></span></legend>
+    <div class="look__swatches">
+      <label class="look__dot look__dot--app" title="Our colour" style="--dot: var(--business)"><input type="radio" class="sr" name="accent" value="app" aria-label="Our colour"{% if mine.accent == 'app' %} checked{% endif %}></label>
+      {% for hex, name in looks.ACCENTS %}<label class="look__dot" title="{{ name }}" style="--dot:#{{ hex }}"><input type="radio" class="sr" name="accent" value="{{ hex }}" aria-label="{{ name }}"{% if mine.accent == hex %} checked{% endif %}></label>{% endfor %}
+      <label class="look__custom{% if mine.custom %} is-chosen{% endif %}"><input type="radio" class="sr look__nojs" name="accent" value="custom"{% if mine.custom %} checked{% endif %}><input type="color" name="custom" value="#{{ mine.custom or '4768da' }}" aria-label="Your own colour"> Your own</label>
+    </div>
+  </fieldset>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="look__end"><button class="button look__save">Save</button><button type="button" class="button button--plain button--small" data-look-reset>Use the standard look</button><span class="quiet" role="status" data-look-status></span></div>
+</form>{% endmacro %}
