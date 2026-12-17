@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- **Each person's own look.** On their Account page, under **How it looks**: light, dark or match
+  my device; a light and a dark background (Linen, White or Mist; Navy, Charcoal or Black); and a
+  colour: the business's own, one of twelve, or their own pick. Each choice shows and saves straight
+  away. It's the same control and colour sums as StudioHub's Appearance, so buttons, links and
+  highlights stay readable (WCAG AA) on every background.
+- The look is kept on their record and in their browser: it follows them to other devices, and to
+  **Members** on the same address (Members 0.14.0 or later). The newest choice wins.
+- People who never choose see Groups as before, in the business's colour.
+
 ## 1.0.1
 
 - Reply and edit boxes under comments stay closed until you press Reply or Edit (they were all open).

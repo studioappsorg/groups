@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "parts.html" import look_control %}
 {% block title %}Your account · {{ business }}{% endblock %}
 {% block main %}
 <h1>Your account</h1>
@@ -16,6 +17,7 @@
     <input type="hidden" name="csrf" value="{{ csrf }}"><label>Your picture<input type="file" name="file" accept="image/*" required></label><button class="button button--plain button--small">Upload</button>
   </form>
 </div>
+{{ look_control(looks, mine, base, csrf) }}
 <div class="card" id="emails">
   <h2 style="margin-top:0">Emails</h2>
   <form method="post" action="{{ base }}/account/emails">

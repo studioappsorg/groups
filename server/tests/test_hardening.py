@@ -31,6 +31,7 @@ def test_every_change_needs_the_form_token(client: TestClient, settings: Setting
     for path in (
         "account/profile",
         "account/emails",
+        "account/look",
         "account/delete",
         "morning-flow/posts",
         "morning-flow/join",
